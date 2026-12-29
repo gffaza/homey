@@ -1,0 +1,2 @@
+-- Seed kategori ada di migrasi (`category_templates` + trigger rumah tangga baru).
+-- File ini sengaja kosong agar `supabase db reset` tidak mencari seed yang hilang.

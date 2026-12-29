@@ -1,0 +1,40 @@
+---
+description: Konvensi inti Homey untuk stack, UI, uang, tanggal, server, dan keamanan
+alwaysApply: true
+---
+
+# Homey — konvensi project
+
+Homey adalah aplikasi web mobile-first untuk keuangan dan keseharian rumah tangga. Ikuti `docs/PRD.md` untuk ruang lingkup fitur. Jangan menambah fitur di luar MVP tanpa diminta.
+
+## Stack
+
+- Next.js App Router, TypeScript strict, Tailwind CSS, shadcn/ui, Supabase, Zod.
+- Pakai App Router saja. Jangan menambah Pages Router.
+
+## UI dan bahasa
+
+- Mobile-first: desain mulai lebar 375px. Kontrol interaktif minimal 44×44px.
+- Semua teks UI dalam Bahasa Indonesia: label, tombol, pesan error, empty state, dan konfirmasi.
+
+## Uang dan tanggal
+
+- Simpan uang sebagai integer rupiah. Jangan simpan desimal atau float.
+- Tampilkan uang dengan `Intl.NumberFormat` locale `id-ID` (contoh: `Rp15.000`).
+- Semua logika tanggal, termasuk “hari ini” dan “bulan ini”, memakai zona waktu `Asia/Jakarta`.
+
+## Arsitektur
+
+- Server Components secara default. `'use client'` hanya untuk interaktivitas, hook, atau API browser.
+- Mutasi data lewat Server Actions. Validasi input dengan Zod di server sebelum menulis data.
+- Jangan fetch data di `useEffect` jika Server Component bisa melakukannya.
+
+## Keamanan
+
+- Setiap tabel database wajib Row Level Security. Anggota hanya boleh melihat dan mengubah data rumah tangganya.
+- Jangan pernah menaruh secret key di client. Service role dan secret hanya di server.
+
+## Library dan komunikasi
+
+- Sebelum memakai API sebuah library, cek dokumentasi resmi versi yang terpasang di project.
+- Setelah mengubah kode atau konfigurasi, jelaskan perubahan secara singkat untuk developer pemula: apa yang berubah, di mana, dan kenapa.
