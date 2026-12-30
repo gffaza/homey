@@ -11,6 +11,7 @@ import {
 import { getRunningDebts, remainingDebtTotal } from "@/features/debts/data";
 import { getEmergencyFund } from "@/features/emergency/data";
 import { getEnvelopeTemplate } from "@/features/envelopes/data";
+import { getYearProjection } from "@/features/projection/data";
 import { getWealthPosition } from "@/features/wealth/data";
 import {
   currentMonthInJakarta,
@@ -39,6 +40,7 @@ async function BerandaContent({
     debts,
     template,
     wealth,
+    yearProjection,
   ] = await Promise.all([
     getMonthlySummary(month),
     getBillsDueWithinDays(today, 7),
@@ -48,6 +50,7 @@ async function BerandaContent({
     getRunningDebts(),
     getEnvelopeTemplate(),
     getWealthPosition(),
+    getYearProjection(Number(month.slice(0, 4))),
   ]);
   const envelopePlan = evaluateEnvelopes({
     income: summary.income,
@@ -70,6 +73,8 @@ async function BerandaContent({
         emergencyBalance={fund?.balance ?? null}
         remainingDebt={remainingDebtTotal(debts)}
         netWorth={wealth.hasAssetRecords ? wealth.netWorth : null}
+        yearEndBalance={yearProjection.yearEndBalance}
+        projectionYear={yearProjection.year}
         envelopeRemaining={envelopePlan.envelopes.map((envelope) => ({
           id: envelope.id,
           title: envelope.title,

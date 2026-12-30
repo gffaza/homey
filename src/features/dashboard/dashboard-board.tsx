@@ -29,6 +29,8 @@ export function DashboardBoard({
   remainingDebt,
   envelopeRemaining,
   netWorth,
+  yearEndBalance,
+  projectionYear,
 }: {
   month: string;
   summary: MonthlySummary;
@@ -43,6 +45,8 @@ export function DashboardBoard({
     remaining: number;
   }[];
   netWorth: number | null;
+  yearEndBalance: number;
+  projectionYear: number;
 }) {
   const weekIds = new Set(weekBills.map((bill) => bill.id));
   const remainingMonthBills = monthBills.filter((bill) => !weekIds.has(bill.id));
@@ -122,6 +126,16 @@ export function DashboardBoard({
         <span className="mt-1 font-semibold">
           {netWorth === null ? "Belum diisi" : formatRupiah(netWorth)}
         </span>
+      </Link>
+
+      <Link
+        href={`/proyeksi?tahun=${projectionYear}`}
+        className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
+      >
+        <span className="text-sm text-muted-foreground">
+          Sisa sampai Desember {projectionYear}
+        </span>
+        <span className="mt-1 font-semibold">{formatRupiah(yearEndBalance)}</span>
       </Link>
 
       <section className="rounded-xl border p-4">

@@ -75,6 +75,12 @@ async function LainnyaContent() {
         >
           Kekayaan bersih
         </Link>
+        <Link
+          href="/proyeksi"
+          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
+        >
+          Proyeksi tahunan
+        </Link>
       </div>
       <PushManager />
       {membership.role === "owner" ? (

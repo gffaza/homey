@@ -17,6 +17,19 @@ export function isMonthValue(value: string) {
   return /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 }
 
+export function currentYearInJakarta(now = new Date()) {
+  return Number(todayInJakarta(now).slice(0, 4));
+}
+
+export function isYearValue(value: string) {
+  if (!/^\d{4}$/.test(value)) {
+    return false;
+  }
+
+  const year = Number(value);
+  return year >= 2000 && year <= 2100;
+}
+
 export function monthRange(month: string) {
   const [yearText, monthText] = month.split("-");
   const year = Number(yearText);

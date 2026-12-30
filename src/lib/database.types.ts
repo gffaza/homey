@@ -379,6 +379,9 @@ isOneToOne: false
                            },
 "pay_recurring_bill":
 { Args: { "bill_id": string,"expected_due_date": string,"paid_on": string }; Returns: Json
+                           },
+"yearly_finance_summary":
+{ Args: { "p_year": number }; Returns: Json
                            }
           }
           Enums: {
