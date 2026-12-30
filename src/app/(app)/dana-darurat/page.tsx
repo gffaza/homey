@@ -34,7 +34,7 @@ async function DanaDaruratContent() {
 
 export default function DanaDaruratPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Dana darurat" />}>
       <DanaDaruratContent />
     </Suspense>
   );

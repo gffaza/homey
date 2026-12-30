@@ -103,7 +103,7 @@ async function LainnyaContent() {
 
 export default function LainnyaPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Lainnya" />}>
       <LainnyaContent />
     </Suspense>
   );

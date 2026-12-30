@@ -32,7 +32,7 @@ export default function ProyeksiPage({
   searchParams: Promise<{ tahun?: string | string[] }>;
 }) {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Proyeksi tahunan" />}>
       <ProyeksiContent searchParams={searchParams} />
     </Suspense>
   );

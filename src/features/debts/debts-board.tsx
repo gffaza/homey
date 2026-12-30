@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 
+import { DariLink } from "@/components/dari-link";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { DebtSheet } from "@/features/debts/debt-sheet";
@@ -161,19 +161,19 @@ export function DebtsBoard({
       <p className="text-sm text-muted-foreground">
         Setelah membayar cicilan, catat transaksi kategori Cicilan, lalu kurangi
         sisa utang di sini.{" "}
-        <Link
+        <DariLink
           href="/dana-darurat"
           className="font-medium text-foreground underline"
         >
           Lihat dana darurat
-        </Link>
+        </DariLink>
         {" · "}
-        <Link
+        <DariLink
           href="/kekayaan"
           className="font-medium text-foreground underline"
         >
           Lihat kekayaan bersih
-        </Link>
+        </DariLink>
         .
       </p>
 

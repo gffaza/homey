@@ -26,7 +26,7 @@ async function ReminderContent() {
 
 export default function ReminderPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Reminder" />}>
       <ReminderContent />
     </Suspense>
   );

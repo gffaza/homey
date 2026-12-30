@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { DariLink } from "@/components/dari-link";
 import { YearNav } from "@/features/projection/year-nav";
 import { formatMonthLabel } from "@/lib/dates";
 import { formatRupiah } from "@/lib/money";
@@ -80,9 +79,12 @@ export function ProjectionBoard({ projection }: { projection: YearProjection }) 
 
       <p className="text-sm text-muted-foreground">
         Catat lembur, bonus, atau pemasukan ekstra di kategori Bonus. Lihat{" "}
-        <Link href="/checkup" className="font-medium text-foreground underline">
+        <DariLink
+          href="/checkup"
+          className="font-medium text-foreground underline"
+        >
           checkup
-        </Link>{" "}
+        </DariLink>{" "}
         untuk rasio bulan ini.
       </p>
     </div>

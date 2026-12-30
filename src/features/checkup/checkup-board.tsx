@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { DariLink } from "@/components/dari-link";
 import { MonthNav } from "@/features/dashboard/month-nav";
 import {
   checkupStatusLabel,
@@ -74,30 +73,33 @@ export function CheckupBoard({
       {needsSetup ? (
         <p className="text-sm text-muted-foreground">
           Lengkapi{" "}
-          <Link
+          <DariLink
             href="/dana-darurat"
             className="font-medium text-foreground underline"
           >
             dana darurat
-          </Link>
+          </DariLink>
           ,{" "}
-          <Link href="/utang" className="font-medium text-foreground underline">
+          <DariLink
+            href="/utang"
+            className="font-medium text-foreground underline"
+          >
             utang berjalan
-          </Link>
+          </DariLink>
           , dan{" "}
-          <Link
+          <DariLink
             href="/kekayaan"
             className="font-medium text-foreground underline"
           >
             kekayaan bersih
-          </Link>{" "}
+          </DariLink>{" "}
           agar semua rasio bisa dinilai. Kelompok kategori ada di{" "}
-          <Link
+          <DariLink
             href="/kategori"
             className="font-medium text-foreground underline"
           >
             Kategori
-          </Link>
+          </DariLink>
           .
         </p>
       ) : null}

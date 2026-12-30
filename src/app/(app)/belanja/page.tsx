@@ -18,7 +18,7 @@ async function BelanjaContent() {
 
 export default function BelanjaPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Daftar belanja" />}>
       <BelanjaContent />
     </Suspense>
   );

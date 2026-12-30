@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import {
   repeatLabel,
   type ReminderBucket,
 } from "@/lib/reminder-dates";
+import { withDari } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 const groups: { bucket: ReminderBucket; title: string }[] = [
@@ -75,9 +77,17 @@ export function RemindersBoard({
       </div>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium text-muted-foreground">
-          Tagihan jatuh tempo
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">
+            Tagihan jatuh tempo
+          </h2>
+          <Link
+            href={withDari("/tagihan", "/reminder")}
+            className="flex min-h-11 items-center text-sm font-medium"
+          >
+            Kelola tagihan
+          </Link>
+        </div>
         {bills.length === 0 ? (
           <EmptyState
             title="Tidak ada tagihan dekat"

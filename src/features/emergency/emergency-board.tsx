@@ -1,8 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import Link from "next/link";
-
+import { DariLink } from "@/components/dari-link";
 import { Button } from "@/components/ui/button";
 import { AmountKeypad } from "@/features/transactions/amount-keypad";
 import {
@@ -166,9 +165,9 @@ export function EmergencyBoard({
       <p className="text-sm text-muted-foreground">
         Catat pindah uang ke cadangan sebagai pengeluaran kategori Tabungan, lalu
         perbarui saldo di sini.{" "}
-        <Link href="/utang" className="font-medium text-foreground underline">
+        <DariLink href="/utang" className="font-medium text-foreground underline">
           Lihat utang berjalan
-        </Link>
+        </DariLink>
         .
       </p>
     </div>

@@ -33,7 +33,7 @@ async function UtangContent() {
 
 export default function UtangPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Utang berjalan" />}>
       <UtangContent />
     </Suspense>
   );

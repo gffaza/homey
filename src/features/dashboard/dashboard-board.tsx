@@ -11,6 +11,7 @@ import type {
 import { CompleteReminderButton } from "@/features/reminders/complete-reminder-button";
 import { formatShortDate } from "@/lib/dates";
 import { formatRupiah } from "@/lib/money";
+import { withDari } from "@/lib/nav";
 
 const chartColors = [
   "bg-chart-1",
@@ -19,6 +20,8 @@ const chartColors = [
   "bg-chart-4",
   "bg-chart-5",
 ] as const;
+
+const FROM_HOME = "/";
 
 export function DashboardBoard({
   month,
@@ -99,7 +102,7 @@ export function DashboardBoard({
           </div>
         </div>
         <Link
-          href={`/checkup?bulan=${month}`}
+          href={withDari(`/checkup?bulan=${month}`, FROM_HOME)}
           className="mt-4 flex min-h-11 items-center justify-center rounded-xl bg-primary px-3 text-sm font-medium text-primary-foreground"
         >
           Lihat checkup
@@ -113,13 +116,22 @@ export function DashboardBoard({
               title="Tagihan 7 hari ke depan"
               empty="Tidak ada tagihan yang jatuh tempo dalam 7 hari."
               bills={weekBills}
+              manageHref={withDari("/tagihan", FROM_HOME)}
             />
           ) : null}
           {todayReminders.length > 0 ? (
             <section className="flex flex-col gap-3">
-              <h2 className="text-sm font-medium text-muted-foreground">
-                Reminder hari ini
-              </h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-sm font-medium text-muted-foreground">
+                  Reminder hari ini
+                </h2>
+                <Link
+                  href="/reminder"
+                  className="flex min-h-11 items-center text-sm font-medium"
+                >
+                  Lihat reminder
+                </Link>
+              </div>
               <ul className="flex flex-col gap-3">
                 {todayReminders.map((reminder) => (
                   <li key={reminder.id} className="rounded-xl border p-3">
@@ -142,37 +154,44 @@ export function DashboardBoard({
         </p>
       )}
 
+      <Link
+        href={withDari("/belanja", FROM_HOME)}
+        className="flex min-h-11 items-center justify-between rounded-xl border px-3 text-sm font-medium"
+      >
+        Daftar belanja
+        <span className="text-muted-foreground">Buka</span>
+      </Link>
+
       <section className="rounded-xl border p-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-medium text-muted-foreground">
             Sisa amplop bulan ini
           </h2>
           <Link
-            href={`/amplop?bulan=${month}`}
+            href={withDari(`/amplop?bulan=${month}`, FROM_HOME)}
             className="flex min-h-11 items-center text-sm font-medium"
           >
             Lihat amplop
           </Link>
         </div>
-        <ul className="mt-3 flex flex-col gap-2">
+        <div className="mt-3 grid grid-cols-3 gap-2">
           {envelopeRemaining.map((envelope) => (
-            <li
-              key={envelope.id}
-              className="flex items-center justify-between gap-3 text-sm"
-            >
-              <span>{envelope.title}</span>
-              <span
+            <div key={envelope.id} className="min-w-0">
+              <p className="truncate text-xs text-muted-foreground">
+                {envelope.title}
+              </p>
+              <p
                 className={
                   envelope.remaining < 0
-                    ? "font-semibold text-destructive"
-                    : "font-semibold"
+                    ? "mt-1 text-sm font-semibold text-destructive"
+                    : "mt-1 text-sm font-semibold"
                 }
               >
                 {formatRupiah(envelope.remaining)}
-              </span>
-            </li>
+              </p>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section className="flex flex-col gap-3">
@@ -181,7 +200,7 @@ export function DashboardBoard({
         </h2>
         <div className="grid grid-cols-2 gap-2">
           <Link
-            href="/dana-darurat"
+            href={withDari("/dana-darurat", FROM_HOME)}
             className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
           >
             <span className="text-sm text-muted-foreground">Dana darurat</span>
@@ -192,7 +211,7 @@ export function DashboardBoard({
             </span>
           </Link>
           <Link
-            href="/utang"
+            href={withDari("/utang", FROM_HOME)}
             className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
           >
             <span className="text-sm text-muted-foreground">Sisa utang</span>
@@ -201,7 +220,7 @@ export function DashboardBoard({
             </span>
           </Link>
           <Link
-            href="/kekayaan"
+            href={withDari("/kekayaan", FROM_HOME)}
             className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
           >
             <span className="text-sm text-muted-foreground">Kekayaan bersih</span>
@@ -210,7 +229,7 @@ export function DashboardBoard({
             </span>
           </Link>
           <Link
-            href={`/proyeksi?tahun=${projectionYear}`}
+            href={withDari(`/proyeksi?tahun=${projectionYear}`, FROM_HOME)}
             className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
           >
             <span className="text-sm text-muted-foreground">
@@ -266,18 +285,12 @@ export function DashboardBoard({
         )}
       </section>
 
-      <Link
-        href="/belanja"
-        className="flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
-      >
-        Buka daftar belanja
-      </Link>
-
       {remainingMonthBills.length > 0 ? (
         <BillSection
           title="Tagihan belum lunas bulan ini"
           empty="Semua tagihan bulan ini sudah lunas."
           bills={remainingMonthBills}
+          manageHref={withDari("/tagihan", FROM_HOME)}
         />
       ) : null}
     </div>
@@ -288,14 +301,24 @@ function BillSection({
   title,
   empty,
   bills,
+  manageHref,
 }: {
   title: string;
   empty: string;
   bills: DashboardBill[];
+  manageHref: string;
 }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
+        <Link
+          href={manageHref}
+          className="flex min-h-11 items-center text-sm font-medium"
+        >
+          Kelola tagihan
+        </Link>
+      </div>
       {bills.length === 0 ? (
         <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
           {empty}

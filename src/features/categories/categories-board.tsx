@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { CategorySheet } from "@/features/categories/category-sheet";
 import type { CategoryDraft, CategoryItem } from "@/features/categories/types";
@@ -28,22 +29,32 @@ function toDraft(category: CategoryItem): CategoryDraft {
 
 function CategoryList({
   title,
-  empty,
+  emptyTitle,
+  emptyDescription,
   items,
   onEdit,
+  onAdd,
 }: {
   title: string;
-  empty: string;
+  emptyTitle: string;
+  emptyDescription: string;
   items: CategoryItem[];
   onEdit: (category: CategoryItem) => void;
+  onAdd: () => void;
 }) {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
       {items.length === 0 ? (
-        <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-          {empty}
-        </p>
+        <EmptyState
+          title={emptyTitle}
+          description={emptyDescription}
+          action={
+            <Button type="button" className="min-h-11" onClick={onAdd}>
+              Tambah kategori
+            </Button>
+          }
+        />
       ) : (
         <ul className="flex flex-col gap-2">
           {items.map((category) => (
@@ -104,15 +115,19 @@ export function CategoriesBoard({ categories }: { categories: CategoryItem[] }) 
       </div>
       <CategoryList
         title="Pengeluaran"
-        empty="Belum ada kategori pengeluaran."
+        emptyTitle="Belum ada kategori pengeluaran"
+        emptyDescription="Tambah kategori supaya transaksi bisa dikelompokkan."
         items={expense}
         onEdit={openEdit}
+        onAdd={openCreate}
       />
       <CategoryList
         title="Pemasukan"
-        empty="Belum ada kategori pemasukan."
+        emptyTitle="Belum ada kategori pemasukan"
+        emptyDescription="Tambah kategori gaji, bonus, atau pemasukan lain."
         items={income}
         onEdit={openEdit}
+        onAdd={openCreate}
       />
       {draft ? (
         <CategorySheet

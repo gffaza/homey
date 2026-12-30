@@ -74,7 +74,7 @@ export default function TransaksiPage({
   }>;
 }) {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Transaksi" />}>
       <TransaksiContent searchParams={searchParams} />
     </Suspense>
   );

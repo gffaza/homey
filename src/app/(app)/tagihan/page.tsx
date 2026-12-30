@@ -51,7 +51,7 @@ async function TagihanContent() {
 
 export default function TagihanPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Tagihan rutin" />}>
       <TagihanContent />
     </Suspense>
   );

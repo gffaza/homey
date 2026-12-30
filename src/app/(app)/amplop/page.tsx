@@ -45,7 +45,7 @@ export default function AmplopPage({
   searchParams: Promise<{ bulan?: string | string[] }>;
 }) {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Amplop anggaran" />}>
       <AmplopContent searchParams={searchParams} />
     </Suspense>
   );

@@ -53,7 +53,7 @@ export default function CheckupPage({
   searchParams: Promise<{ bulan?: string | string[] }>;
 }) {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Checkup" />}>
       <CheckupContent searchParams={searchParams} />
     </Suspense>
   );

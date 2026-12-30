@@ -20,7 +20,7 @@ async function KategoriContent() {
 
 export default function KategoriPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Kategori" />}>
       <KategoriContent />
     </Suspense>
   );

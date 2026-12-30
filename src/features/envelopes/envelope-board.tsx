@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { DariLink } from "@/components/dari-link";
 import { MonthNav } from "@/features/dashboard/month-nav";
 import { EnvelopeTemplateForm } from "@/features/envelopes/envelope-template-form";
 import type { EnvelopeTemplateRecord } from "@/features/envelopes/types";
@@ -143,12 +142,12 @@ export function EnvelopeBoard({
           <p className="mt-2 text-sm text-muted-foreground">
             Cicilan dan pengeluaran Lainnya tidak mengurangi ketiga amplop di
             atas. Kelompok kategori bisa diubah di{" "}
-            <Link
+            <DariLink
               href="/kategori"
               className="font-medium text-foreground underline"
             >
               Kategori
-            </Link>
+            </DariLink>
             .
           </p>
         </section>

@@ -26,7 +26,7 @@ async function KekayaanContent() {
 
 export default function KekayaanPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Kekayaan bersih" />}>
       <KekayaanContent />
     </Suspense>
   );

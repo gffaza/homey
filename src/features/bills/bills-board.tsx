@@ -153,9 +153,10 @@ export function BillsBoard({
           Sudah dibayar
         </h2>
         {paid.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Belum ada tagihan yang ditandai lunas bulan ini.
-          </p>
+          <EmptyState
+            title="Belum ada tagihan lunas"
+            description="Tagihan yang ditandai lunas bulan ini akan muncul di sini."
+          />
         ) : (
           <ul className="flex flex-col gap-2">
             {paid.map((item) => (

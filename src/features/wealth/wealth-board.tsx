@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 
+import { DariLink } from "@/components/dari-link";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { AssetSheet } from "@/features/wealth/asset-sheet";
@@ -116,7 +116,7 @@ export function WealthBoard({
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium text-muted-foreground">Akun aset</h2>
-        <Link
+        <DariLink
           href="/dana-darurat"
           className="flex min-h-14 items-center justify-between gap-3 rounded-xl border px-3 py-2"
         >
@@ -129,7 +129,7 @@ export function WealthBoard({
               ? "Belum diisi"
               : formatRupiah(emergencyBalance)}
           </span>
-        </Link>
+        </DariLink>
         {active.length === 0 ? (
           <EmptyState
             title="Belum ada akun aset"
@@ -194,12 +194,12 @@ export function WealthBoard({
           Pendek {formatRupiah(position.shortDebt)} · Panjang{" "}
           {formatRupiah(position.longDebt)}
         </p>
-        <Link
+        <DariLink
           href="/utang"
           className="mt-3 flex min-h-11 items-center text-sm font-medium underline"
         >
           Kelola utang
-        </Link>
+        </DariLink>
       </section>
 
       <section className="flex flex-col gap-3">

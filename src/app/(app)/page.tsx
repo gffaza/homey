@@ -91,7 +91,7 @@ export default function BerandaPage({
   searchParams: Promise<{ bulan?: string | string[] }>;
 }) {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<LoadingSkeleton title="Beranda" />}>
       <BerandaContent searchParams={searchParams} />
     </Suspense>
   );
