@@ -3,7 +3,9 @@ import { Suspense } from "react";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
 import { CheckupBoard } from "@/features/checkup/checkup-board";
 import { getMonthlySummary } from "@/features/dashboard/data";
+import { getEmergencyFund } from "@/features/emergency/data";
 import { currentMonthInJakarta, isMonthValue } from "@/lib/dates";
+import { DEFAULT_EMERGENCY_TARGET_MONTHS } from "@/lib/emergency";
 import { connection } from "next/server";
 
 async function CheckupContent({
@@ -15,7 +17,10 @@ async function CheckupContent({
   const params = await searchParams;
   const monthParam = typeof params.bulan === "string" ? params.bulan : "";
   const month = isMonthValue(monthParam) ? monthParam : currentMonthInJakarta();
-  const summary = await getMonthlySummary(month);
+  const [summary, fund] = await Promise.all([
+    getMonthlySummary(month),
+    getEmergencyFund(),
+  ]);
 
   return (
     <div className="px-4 py-4">
@@ -26,6 +31,10 @@ async function CheckupContent({
         living={summary.living}
         installment={summary.installment}
         saving={summary.saving}
+        emergencyBalance={fund?.balance ?? null}
+        emergencyTargetMonths={
+          fund?.targetMonths ?? DEFAULT_EMERGENCY_TARGET_MONTHS
+        }
       />
     </div>
   );

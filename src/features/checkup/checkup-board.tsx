@@ -23,6 +23,8 @@ export function CheckupBoard({
   living,
   installment,
   saving,
+  emergencyBalance,
+  emergencyTargetMonths,
 }: {
   month: string;
   income: number;
@@ -30,6 +32,8 @@ export function CheckupBoard({
   living: number;
   installment: number;
   saving: number;
+  emergencyBalance: number | null;
+  emergencyTargetMonths: number;
 }) {
   const metrics = evaluateCheckup({
     income,
@@ -37,6 +41,8 @@ export function CheckupBoard({
     living,
     installment,
     saving,
+    emergencyBalance,
+    emergencyTargetMonths,
   });
 
   return (
@@ -52,6 +58,17 @@ export function CheckupBoard({
         Pastikan kategori sudah dikelompokkan di{" "}
         <Link href="/kategori" className="font-medium text-foreground underline">
           Kategori
+        </Link>
+        . Isi{" "}
+        <Link
+          href="/dana-darurat"
+          className="font-medium text-foreground underline"
+        >
+          dana darurat
+        </Link>{" "}
+        dan{" "}
+        <Link href="/utang" className="font-medium text-foreground underline">
+          utang berjalan
         </Link>
         .
       </p>

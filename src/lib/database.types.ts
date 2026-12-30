@@ -39,6 +39,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"emergency_funds": {
+                  Row: {
+                    "balance": number,"created_at": string,"household_id": string,"target_months": number,"updated_at": string,"updated_by": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "balance"?: number,"created_at"?: string,"household_id": string,"target_months"?: number,"updated_at"?: string,"updated_by": string
+                  }
+                  Update: {
+                    "balance"?: number,"created_at"?: string,"household_id"?: string,"target_months"?: number,"updated_at"?: string,"updated_by"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "emergency_funds_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: true
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"household_members": {
                   Row: {
                     "created_at": string,"household_id": string,"role": Database["public"]['Enums']["household_role"],"user_id": string
@@ -185,6 +205,26 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "reminders_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: false
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"running_debts": {
+                  Row: {
+                    "created_at": string,"created_by": string,"household_id": string,"id": string,"is_active": boolean,"monthly_installment": number | null,"name": string,"remaining_amount": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"household_id": string,"id"?: string,"is_active"?: boolean,"monthly_installment"?: number | null,"name": string,"remaining_amount": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"household_id"?: string,"id"?: string,"is_active"?: boolean,"monthly_installment"?: number | null,"name"?: string,"remaining_amount"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "running_debts_household_id_fkey"
       columns: ["household_id"]
 isOneToOne: false
       referencedRelation: "households"

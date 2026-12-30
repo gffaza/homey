@@ -8,6 +8,8 @@ import {
   getTodayReminders,
   getUnpaidBillsForMonth,
 } from "@/features/dashboard/data";
+import { getRunningDebts, remainingDebtTotal } from "@/features/debts/data";
+import { getEmergencyFund } from "@/features/emergency/data";
 import {
   currentMonthInJakarta,
   isMonthValue,
@@ -25,12 +27,15 @@ async function BerandaContent({
   const monthParam = typeof params.bulan === "string" ? params.bulan : "";
   const month = isMonthValue(monthParam) ? monthParam : currentMonthInJakarta();
   const today = todayInJakarta();
-  const [summary, weekBills, monthBills, todayReminders] = await Promise.all([
-    getMonthlySummary(month),
-    getBillsDueWithinDays(today, 7),
-    getUnpaidBillsForMonth(month, today),
-    getTodayReminders(today),
-  ]);
+  const [summary, weekBills, monthBills, todayReminders, fund, debts] =
+    await Promise.all([
+      getMonthlySummary(month),
+      getBillsDueWithinDays(today, 7),
+      getUnpaidBillsForMonth(month, today),
+      getTodayReminders(today),
+      getEmergencyFund(),
+      getRunningDebts(),
+    ]);
 
   return (
     <div className="px-4 py-4">
@@ -40,6 +45,8 @@ async function BerandaContent({
         weekBills={weekBills}
         monthBills={monthBills}
         todayReminders={todayReminders}
+        emergencyBalance={fund?.balance ?? null}
+        remainingDebt={remainingDebtTotal(debts)}
       />
     </div>
   );

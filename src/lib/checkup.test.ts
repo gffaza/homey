@@ -6,6 +6,15 @@ import {
   ratioBps,
 } from "@/lib/checkup";
 
+const baseInput = {
+  income: 10_000_000,
+  expense: 7_000_000,
+  living: 5_000_000,
+  installment: 1_000_000,
+  saving: 1_500_000,
+  emergencyBalance: null as number | null,
+};
+
 describe("ratioBps", () => {
   test("mengembalikan null jika penyebut 0", () => {
     expect(ratioBps(1000, 0)).toBeNull();
@@ -30,6 +39,7 @@ describe("evaluateCheckup", () => {
       living: 0,
       installment: 0,
       saving: 0,
+      emergencyBalance: null,
     });
 
     expect(metrics.find((metric) => metric.id === "cashflow")?.status).toBe(
@@ -41,13 +51,7 @@ describe("evaluateCheckup", () => {
   });
 
   test("lulus jika arus kas, cicilan, tabungan, dan kebutuhan sesuai ambang", () => {
-    const metrics = evaluateCheckup({
-      income: 10_000_000,
-      expense: 7_000_000,
-      living: 5_000_000,
-      installment: 1_000_000,
-      saving: 1_500_000,
-    });
+    const metrics = evaluateCheckup(baseInput);
 
     expect(metrics.find((metric) => metric.id === "cashflow")?.status).toBe("pass");
     expect(metrics.find((metric) => metric.id === "installment")?.status).toBe(
@@ -61,7 +65,7 @@ describe("evaluateCheckup", () => {
 
   test("tabungan di atas 20% menjadi peringatan", () => {
     const metrics = evaluateCheckup({
-      income: 10_000_000,
+      ...baseInput,
       expense: 6_000_000,
       living: 4_000_000,
       installment: 0,
@@ -73,9 +77,9 @@ describe("evaluateCheckup", () => {
     );
   });
 
-  test("dana darurat dan solvabilitas belum tersedia", () => {
+  test("dana darurat belum tersedia jika saldo belum diisi", () => {
     const metrics = evaluateCheckup({
-      income: 10_000_000,
+      ...baseInput,
       expense: 1_000_000,
       living: 1_000_000,
       installment: 0,
@@ -87,6 +91,32 @@ describe("evaluateCheckup", () => {
     );
     expect(metrics.find((metric) => metric.id === "solvency")?.status).toBe(
       "unavailable",
+    );
+  });
+
+  test("dana darurat lulus jika saldo menutup target bulan", () => {
+    const metrics = evaluateCheckup({
+      ...baseInput,
+      emergencyBalance: 33_000_000,
+      emergencyTargetMonths: 6,
+    });
+
+    expect(metrics.find((metric) => metric.id === "emergency")?.status).toBe(
+      "pass",
+    );
+    expect(metrics.find((metric) => metric.id === "emergency")?.displayValue).toBe(
+      "6 kali",
+    );
+  });
+
+  test("dana darurat gagal jika cadangan di bawah 3 bulan", () => {
+    const metrics = evaluateCheckup({
+      ...baseInput,
+      emergencyBalance: 10_000_000,
+    });
+
+    expect(metrics.find((metric) => metric.id === "emergency")?.status).toBe(
+      "fail",
     );
   });
 });

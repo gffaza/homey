@@ -25,12 +25,16 @@ export function DashboardBoard({
   weekBills,
   monthBills,
   todayReminders,
+  emergencyBalance,
+  remainingDebt,
 }: {
   month: string;
   summary: MonthlySummary;
   weekBills: DashboardBill[];
   monthBills: DashboardBill[];
   todayReminders: DashboardReminder[];
+  emergencyBalance: number | null;
+  remainingDebt: number;
 }) {
   const weekIds = new Set(weekBills.map((bill) => bill.id));
   const remainingMonthBills = monthBills.filter((bill) => !weekIds.has(bill.id));
@@ -78,6 +82,27 @@ export function DashboardBoard({
           className="mt-4 flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
         >
           Lihat checkup
+        </Link>
+      </section>
+
+      <section className="grid grid-cols-2 gap-2">
+        <Link
+          href="/dana-darurat"
+          className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
+        >
+          <span className="text-sm text-muted-foreground">Dana darurat</span>
+          <span className="mt-1 font-semibold">
+            {emergencyBalance === null
+              ? "Belum diisi"
+              : formatRupiah(emergencyBalance)}
+          </span>
+        </Link>
+        <Link
+          href="/utang"
+          className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
+        >
+          <span className="text-sm text-muted-foreground">Sisa utang</span>
+          <span className="mt-1 font-semibold">{formatRupiah(remainingDebt)}</span>
         </Link>
       </section>
 

@@ -1,3 +1,13 @@
+import {
+  DEFAULT_EMERGENCY_TARGET_MONTHS,
+  EMERGENCY_WARN_MONTHS,
+  emergencyShortfall,
+  formatMonthsCovered,
+  monthlyExpenseBasis,
+  monthsCoveredTenths,
+} from "@/lib/emergency";
+import { formatRupiah } from "@/lib/money";
+
 export const CHECKUP_THRESHOLDS = {
   installmentMaxBps: 3000,
   investmentMinBps: 1000,
@@ -32,6 +42,8 @@ export type CheckupInput = {
   living: number;
   installment: number;
   saving: number;
+  emergencyBalance: number | null;
+  emergencyTargetMonths?: number;
 };
 
 export function ratioBps(numerator: number, denominator: number) {
@@ -114,6 +126,67 @@ function ratioMetric(options: {
   };
 }
 
+function emergencyMetric(input: CheckupInput): CheckupMetric {
+  const targetMonths =
+    input.emergencyTargetMonths ?? DEFAULT_EMERGENCY_TARGET_MONTHS;
+  const recommendation = `Minimal ${targetMonths} kali`;
+  const monthlyExpense = monthlyExpenseBasis(input.expense, input.saving);
+
+  if (input.emergencyBalance == null) {
+    return {
+      id: "emergency",
+      title: "Kecukupan dana darurat",
+      formula: "Saldo dana darurat ÷ pengeluaran per bulan",
+      recommendation,
+      displayValue: "—",
+      amount: null,
+      status: "unavailable",
+      hint: "Isi saldo dana darurat dulu.",
+    };
+  }
+
+  const tenths = monthsCoveredTenths(input.emergencyBalance, monthlyExpense);
+
+  if (tenths === null) {
+    return {
+      id: "emergency",
+      title: "Kecukupan dana darurat",
+      formula: "Saldo dana darurat ÷ pengeluaran per bulan",
+      recommendation,
+      displayValue: "—",
+      amount: input.emergencyBalance,
+      status: "unavailable",
+      hint: "Belum ada pengeluaran selain tabungan di bulan ini.",
+    };
+  }
+
+  const status: CheckupStatus =
+    tenths >= targetMonths * 10
+      ? "pass"
+      : tenths >= EMERGENCY_WARN_MONTHS * 10
+        ? "warn"
+        : "fail";
+  const shortfall = emergencyShortfall(
+    input.emergencyBalance,
+    monthlyExpense,
+    targetMonths,
+  );
+
+  return {
+    id: "emergency",
+    title: "Kecukupan dana darurat",
+    formula: "Saldo dana darurat ÷ pengeluaran per bulan",
+    recommendation,
+    displayValue: formatMonthsCovered(tenths),
+    amount: input.emergencyBalance,
+    status,
+    hint:
+      status === "pass"
+        ? `Cadangan sudah menutup ${targetMonths} bulan pengeluaran.`
+        : `Kurang ${formatRupiah(shortfall)} untuk target ${targetMonths} bulan.`,
+  };
+}
+
 export function evaluateCheckup(input: CheckupInput): CheckupMetric[] {
   return [
     cashflowMetric(input.income, input.expense),
@@ -165,16 +238,7 @@ export function evaluateCheckup(input: CheckupInput): CheckupMetric[] {
           ? "Biaya kebutuhan masih di bawah 60%."
           : "Biaya kebutuhan sudah mencapai atau melewati 60% pemasukan.",
     }),
-    {
-      id: "emergency",
-      title: "Kecukupan dana darurat",
-      formula: "Saldo dana darurat ÷ pengeluaran per bulan",
-      recommendation: "Minimal 6 kali",
-      displayValue: "—",
-      amount: null,
-      status: "unavailable",
-      hint: "Isi saldo dana darurat setelah akun saldo tersedia.",
-    },
+    emergencyMetric(input),
     {
       id: "solvency",
       title: "Solvabilitas",
@@ -183,7 +247,7 @@ export function evaluateCheckup(input: CheckupInput): CheckupMetric[] {
       displayValue: "—",
       amount: null,
       status: "unavailable",
-      hint: "Rasio ini menunggu catatan aset dan utang.",
+      hint: "Rasio ini menunggu catatan aset lengkap. Sisa utang bisa dicatat di Utang berjalan.",
     },
   ];
 }
