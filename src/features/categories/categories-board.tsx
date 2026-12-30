@@ -99,7 +99,7 @@ export function CategoriesBoard({ categories }: { categories: CategoryItem[] }) 
           </p>
         </div>
         <Button type="button" className="min-h-11" onClick={openCreate}>
-          Tambah
+          Tambah kategori
         </Button>
       </div>
       <CategoryList

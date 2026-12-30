@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { PayBillButton } from "@/features/bills/pay-bill-button";
 import { CompleteReminderButton } from "@/features/reminders/complete-reminder-button";
@@ -69,7 +70,7 @@ export function RemindersBoard({
       <div className="flex items-start justify-between gap-3">
         <h1 className="text-xl font-semibold tracking-tight">Reminder</h1>
         <Button type="button" className="min-h-11" onClick={openCreate}>
-          Tambah
+          Tambah pengingat
         </Button>
       </div>
 
@@ -78,9 +79,10 @@ export function RemindersBoard({
           Tagihan jatuh tempo
         </h2>
         {bills.length === 0 ? (
-          <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-            Tidak ada tagihan yang jatuh tempo dalam 7 hari.
-          </p>
+          <EmptyState
+            title="Tidak ada tagihan dekat"
+            description="Tagihan yang jatuh tempo dalam 7 hari akan muncul di sini."
+          />
         ) : (
           <ul className="flex flex-col gap-3">
             {bills.map((bill) => (
@@ -112,9 +114,15 @@ export function RemindersBoard({
       </section>
 
       {reminders.length === 0 ? (
-        <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-          Belum ada pengingat. Tambah judul, tanggal, dan jam.
-        </p>
+        <EmptyState
+          title="Belum ada pengingat"
+          description="Tambah judul, tanggal, dan jam supaya tidak terlewat."
+          action={
+            <Button type="button" className="min-h-11" onClick={openCreate}>
+              Tambah pengingat
+            </Button>
+          }
+        />
       ) : (
         groups.map((group) => {
           const items = reminders.filter(

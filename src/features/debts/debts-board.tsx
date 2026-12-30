@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { DebtSheet } from "@/features/debts/debt-sheet";
 import {
@@ -72,7 +73,7 @@ export function DebtsBoard({
           </p>
         </div>
         <Button type="button" className="min-h-11" onClick={openCreate}>
-          Tambah
+          Tambah utang
         </Button>
       </div>
 
@@ -98,10 +99,15 @@ export function DebtsBoard({
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium text-muted-foreground">Aktif</h2>
         {active.length === 0 ? (
-          <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-            Belum ada utang berjalan. Tambah SPaylater atau cicilan yang masih
-            tersisa.
-          </p>
+          <EmptyState
+            title="Belum ada utang berjalan"
+            description="Tambah SPaylater atau cicilan yang masih tersisa."
+            action={
+              <Button type="button" className="min-h-11" onClick={openCreate}>
+                Tambah utang
+              </Button>
+            }
+          />
         ) : (
           <ul className="flex flex-col gap-2">
             {active.map((debt) => (

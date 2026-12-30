@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { LoadingSkeleton } from "@/components/loading-skeleton";
+import { PageBack } from "@/components/page-back";
 import { CheckupBoard } from "@/features/checkup/checkup-board";
 import { getMonthlySummary } from "@/features/dashboard/data";
 import { getEmergencyFund } from "@/features/emergency/data";
@@ -26,6 +27,7 @@ async function CheckupContent({
 
   return (
     <div className="px-4 py-4">
+      <PageBack />
       <CheckupBoard
         month={month}
         income={summary.income}

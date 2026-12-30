@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { EmptyState } from "@/components/empty-state";
 import { PayBillButton } from "@/features/bills/pay-bill-button";
 import { MonthNav } from "@/features/dashboard/month-nav";
 import type {
@@ -54,22 +55,26 @@ export function DashboardBoard({
     (max, category) => Math.max(max, category.total),
     0,
   );
+  const hasDueItems = weekBills.length > 0 || todayReminders.length > 0;
 
   return (
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-xl font-semibold tracking-tight">Beranda</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Ringkasan keuangan rumah tangga.
+          Sisa bulan ini, tagihan, dan catatan harian.
         </p>
       </div>
 
       <MonthNav month={month} />
 
-      <section className="rounded-xl border p-4">
-        <p className="text-sm text-muted-foreground">Sisa kas bulan ini</p>
-        <p className="mt-1 text-2xl font-semibold tracking-tight">
+      <section className="rounded-xl border border-primary/20 bg-accent/40 p-4">
+        <p className="text-sm text-muted-foreground">Sisa bulan ini</p>
+        <p className="mt-1 text-3xl font-semibold tracking-tight">
           {formatRupiah(summary.balance)}
+        </p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Pemasukan dikurangi semua pengeluaran, termasuk tabungan dan cicilan.
         </p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div>
@@ -77,8 +82,10 @@ export function DashboardBoard({
             <p className="mt-1 font-semibold">{formatRupiah(summary.income)}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Belanja</p>
-            <p className="mt-1 font-semibold">{formatRupiah(summary.consumption)}</p>
+            <p className="text-sm text-muted-foreground">Belanja harian</p>
+            <p className="mt-1 font-semibold">
+              {formatRupiah(summary.consumption)}
+            </p>
           </div>
           <div>
             <p className="text-sm text-muted-foreground">Tabungan</p>
@@ -86,62 +93,59 @@ export function DashboardBoard({
           </div>
           <div>
             <p className="text-sm text-muted-foreground">Cicilan</p>
-            <p className="mt-1 font-semibold">{formatRupiah(summary.installment)}</p>
+            <p className="mt-1 font-semibold">
+              {formatRupiah(summary.installment)}
+            </p>
           </div>
         </div>
         <Link
           href={`/checkup?bulan=${month}`}
-          className="mt-4 flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
+          className="mt-4 flex min-h-11 items-center justify-center rounded-xl bg-primary px-3 text-sm font-medium text-primary-foreground"
         >
           Lihat checkup
         </Link>
       </section>
 
-      <section className="grid grid-cols-2 gap-2">
-        <Link
-          href="/dana-darurat"
-          className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
-        >
-          <span className="text-sm text-muted-foreground">Dana darurat</span>
-          <span className="mt-1 font-semibold">
-            {emergencyBalance === null
-              ? "Belum diisi"
-              : formatRupiah(emergencyBalance)}
-          </span>
-        </Link>
-        <Link
-          href="/utang"
-          className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
-        >
-          <span className="text-sm text-muted-foreground">Sisa utang</span>
-          <span className="mt-1 font-semibold">{formatRupiah(remainingDebt)}</span>
-        </Link>
-      </section>
-
-      <Link
-        href="/kekayaan"
-        className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
-      >
-        <span className="text-sm text-muted-foreground">Kekayaan bersih</span>
-        <span className="mt-1 font-semibold">
-          {netWorth === null ? "Belum diisi" : formatRupiah(netWorth)}
-        </span>
-      </Link>
-
-      <Link
-        href={`/proyeksi?tahun=${projectionYear}`}
-        className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
-      >
-        <span className="text-sm text-muted-foreground">
-          Sisa sampai Desember {projectionYear}
-        </span>
-        <span className="mt-1 font-semibold">{formatRupiah(yearEndBalance)}</span>
-      </Link>
+      {hasDueItems ? (
+        <>
+          {weekBills.length > 0 ? (
+            <BillSection
+              title="Tagihan 7 hari ke depan"
+              empty="Tidak ada tagihan yang jatuh tempo dalam 7 hari."
+              bills={weekBills}
+            />
+          ) : null}
+          {todayReminders.length > 0 ? (
+            <section className="flex flex-col gap-3">
+              <h2 className="text-sm font-medium text-muted-foreground">
+                Reminder hari ini
+              </h2>
+              <ul className="flex flex-col gap-3">
+                {todayReminders.map((reminder) => (
+                  <li key={reminder.id} className="rounded-xl border p-3">
+                    <p className="font-medium">{reminder.title}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {reminder.time.replace(":", ".")} · {reminder.repeatLabel}
+                    </p>
+                    <div className="mt-3">
+                      <CompleteReminderButton reminderId={reminder.id} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </>
+      ) : (
+        <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
+          Tidak ada tagihan 7 hari ke depan atau reminder hari ini.
+        </p>
+      )}
 
       <section className="rounded-xl border p-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-medium text-muted-foreground">
-            Amplop bulan ini
+            Sisa amplop bulan ini
           </h2>
           <Link
             href={`/amplop?bulan=${month}`}
@@ -173,19 +177,71 @@ export function DashboardBoard({
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium text-muted-foreground">
+          Kesehatan keuangan
+        </h2>
+        <div className="grid grid-cols-2 gap-2">
+          <Link
+            href="/dana-darurat"
+            className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
+          >
+            <span className="text-sm text-muted-foreground">Dana darurat</span>
+            <span className="mt-1 font-semibold">
+              {emergencyBalance === null
+                ? "Belum diisi"
+                : formatRupiah(emergencyBalance)}
+            </span>
+          </Link>
+          <Link
+            href="/utang"
+            className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
+          >
+            <span className="text-sm text-muted-foreground">Sisa utang</span>
+            <span className="mt-1 font-semibold">
+              {formatRupiah(remainingDebt)}
+            </span>
+          </Link>
+          <Link
+            href="/kekayaan"
+            className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
+          >
+            <span className="text-sm text-muted-foreground">Kekayaan bersih</span>
+            <span className="mt-1 font-semibold">
+              {netWorth === null ? "Belum diisi" : formatRupiah(netWorth)}
+            </span>
+          </Link>
+          <Link
+            href={`/proyeksi?tahun=${projectionYear}`}
+            className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
+          >
+            <span className="text-sm text-muted-foreground">
+              Sisa sampai Desember
+            </span>
+            <span className="mt-1 font-semibold">
+              {formatRupiah(yearEndBalance)}
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-sm font-medium text-muted-foreground">
           Pengeluaran per kategori
         </h2>
         {summary.categories.length === 0 ? (
-          <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-            Belum ada pengeluaran di bulan ini.
-          </p>
+          <EmptyState
+            title="Belum ada pengeluaran"
+            description="Catat transaksi dengan tombol + di bawah."
+          />
         ) : (
           <ul className="flex flex-col gap-3 rounded-xl border p-3">
             {summary.categories.map((category, index) => {
               const width =
                 maxCategoryTotal === 0
                   ? 0
-                  : Math.max(6, Math.round((category.total / maxCategoryTotal) * 100));
+                  : Math.max(
+                      6,
+                      Math.round((category.total / maxCategoryTotal) * 100),
+                    );
 
               return (
                 <li key={category.id} className="flex flex-col gap-1">
@@ -210,60 +266,12 @@ export function DashboardBoard({
         )}
       </section>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium text-muted-foreground">Akses cepat</h2>
-        <div className="grid grid-cols-2 gap-2">
-          <Link
-            href="/tambah"
-            className="flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
-          >
-            Catat transaksi
-          </Link>
-          <Link
-            href="/belanja"
-            className="flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
-          >
-            Daftar belanja
-          </Link>
-        </div>
-        <a
-          href={`/ekspor?bulan=${month}`}
-          className="flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Unduh CSV bulan ini
-        </a>
-      </section>
-
-      <BillSection
-        title="Tagihan 7 hari ke depan"
-        empty="Tidak ada tagihan yang jatuh tempo dalam 7 hari."
-        bills={weekBills}
-      />
-
-      <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium text-muted-foreground">
-          Reminder hari ini
-        </h2>
-        {todayReminders.length === 0 ? (
-          <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-            Tidak ada reminder untuk hari ini.
-          </p>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {todayReminders.map((reminder) => (
-              <li key={reminder.id} className="rounded-xl border p-3">
-                <p className="font-medium">{reminder.title}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {reminder.time.replace(":", ".")} · {reminder.repeatLabel}
-                </p>
-                <div className="mt-3">
-                  <CompleteReminderButton reminderId={reminder.id} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <Link
+        href="/belanja"
+        className="flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
+      >
+        Buka daftar belanja
+      </Link>
 
       {remainingMonthBills.length > 0 ? (
         <BillSection

@@ -12,6 +12,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -29,11 +30,13 @@ const initialState: ShoppingActionState = { error: null, ok: false };
 export function ShoppingBoard({ items }: { items: ShoppingItem[] }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
   const [addState, addAction, addPending] = useActionState(
     async (prev: ShoppingActionState, formData: FormData) => {
       const result = await addShoppingItemAction(prev, formData);
       if (result.ok) {
         formRef.current?.reset();
+        setShowDetails(false);
       }
       return result;
     },
@@ -84,22 +87,32 @@ export function ShoppingBoard({ items }: { items: ShoppingItem[] }) {
           maxLength={80}
           autoComplete="off"
         />
-        <div className="grid grid-cols-2 gap-3">
-          <Input
-            name="quantity"
-            placeholder="Jumlah (opsional)"
-            className="h-11"
-            maxLength={40}
-          />
-          <Input
-            name="note"
-            placeholder="Catatan (opsional)"
-            className="h-11"
-            maxLength={280}
-          />
-        </div>
+        {showDetails ? (
+          <div className="grid grid-cols-2 gap-3">
+            <Input
+              name="quantity"
+              placeholder="Jumlah (opsional)"
+              className="h-11"
+              maxLength={40}
+            />
+            <Input
+              name="note"
+              placeholder="Catatan (opsional)"
+              className="h-11"
+              maxLength={280}
+            />
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="flex min-h-11 items-center text-sm font-medium"
+            onClick={() => setShowDetails(true)}
+          >
+            Tambah jumlah atau catatan
+          </button>
+        )}
         <Button type="submit" className="min-h-11 w-full" disabled={addPending}>
-          {addPending ? "Menambah..." : "Tambah"}
+          {addPending ? "Menambah..." : "Tambah barang"}
         </Button>
       </form>
 
@@ -110,9 +123,10 @@ export function ShoppingBoard({ items }: { items: ShoppingItem[] }) {
       ) : null}
 
       {items.length === 0 ? (
-        <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-          Daftar masih kosong. Ketik nama barang, lalu tambah.
-        </p>
+        <EmptyState
+          title="Daftar masih kosong"
+          description="Ketik nama barang, lalu tambah. Jumlah dan catatan bisa diisi belakangan."
+        />
       ) : (
         <>
           <ul className="flex flex-col gap-2">

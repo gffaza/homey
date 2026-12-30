@@ -38,11 +38,18 @@ export function EmergencyBoard({
   const [digits, setDigits] = useState(
     fund ? String(fund.balance) : "",
   );
+  const [editing, setEditing] = useState(!fund);
   const [targetMonths, setTargetMonths] = useState(
     fund?.targetMonths ?? DEFAULT_EMERGENCY_TARGET_MONTHS,
   );
   const [state, action, pending] = useActionState(
-    saveEmergencyFundAction,
+    async (prev: EmergencyActionState, formData: FormData) => {
+      const result = await saveEmergencyFundAction(prev, formData);
+      if (result.ok) {
+        setEditing(false);
+      }
+      return result;
+    },
     initialState,
   );
   const balance = digits ? Number(digits) : 0;
@@ -87,49 +94,74 @@ export function EmergencyBoard({
         )}
       </section>
 
-      <form action={action} className="flex flex-col gap-4">
-        <input type="hidden" name="balance" value={String(balance)} />
-        <input type="hidden" name="targetMonths" value={String(targetMonths)} />
-        <AmountKeypad digits={digits} onChange={setDigits} />
-        <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium">Target bulan pengeluaran</p>
-          <div className="grid grid-cols-4 gap-2">
-            {TARGET_OPTIONS.map((option) => (
-              <button
-                key={option}
-                type="button"
-                className={cn(
-                  "min-h-11 rounded-xl border text-sm font-medium",
-                  targetMonths === option && "border-foreground",
-                )}
-                onClick={() => setTargetMonths(option)}
-              >
-                {option}
-              </button>
-            ))}
+      {editing ? (
+        <form action={action} className="flex flex-col gap-4">
+          <input type="hidden" name="balance" value={String(balance)} />
+          <input type="hidden" name="targetMonths" value={String(targetMonths)} />
+          <p className="text-sm font-medium">Saldo baru</p>
+          <AmountKeypad digits={digits} onChange={setDigits} />
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-medium">Target bulan pengeluaran</p>
+            <div className="grid grid-cols-4 gap-2">
+              {TARGET_OPTIONS.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  className={cn(
+                    "min-h-11 rounded-xl border text-sm font-medium",
+                    targetMonths === option && "border-foreground",
+                  )}
+                  onClick={() => setTargetMonths(option)}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        {monthlyExpense > 0 ? (
-          <p className="text-sm text-muted-foreground">
-            {`Target ${targetMonths} bulan = ${formatRupiah(targetAmount)}.${
-              shortfall > 0
-                ? ` Masih kurang ${formatRupiah(shortfall)}.`
-                : " Target sudah tercapai."
-            }`}
-          </p>
-        ) : null}
-        {state.error ? (
-          <p className="text-sm text-destructive" role="alert">
-            {state.error}
-          </p>
-        ) : null}
-        {state.ok ? (
-          <p className="text-sm text-muted-foreground">Dana darurat tersimpan.</p>
-        ) : null}
-        <Button type="submit" className="min-h-11" disabled={pending}>
-          {pending ? "Menyimpan..." : "Simpan saldo"}
+          {monthlyExpense > 0 ? (
+            <p className="text-sm text-muted-foreground">
+              {`Target ${targetMonths} bulan = ${formatRupiah(targetAmount)}.${
+                shortfall > 0
+                  ? ` Masih kurang ${formatRupiah(shortfall)}.`
+                  : " Target sudah tercapai."
+              }`}
+            </p>
+          ) : null}
+          {state.error ? (
+            <p className="text-sm text-destructive" role="alert">
+              {state.error}
+            </p>
+          ) : null}
+          {state.ok ? (
+            <p className="text-sm text-muted-foreground">Dana darurat tersimpan.</p>
+          ) : null}
+          <Button type="submit" className="min-h-11" disabled={pending}>
+            {pending ? "Menyimpan..." : "Simpan saldo"}
+          </Button>
+          {fund ? (
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-11"
+              onClick={() => {
+                setDigits(String(fund.balance));
+                setTargetMonths(fund.targetMonths);
+                setEditing(false);
+              }}
+            >
+              Batal
+            </Button>
+          ) : null}
+        </form>
+      ) : (
+        <Button
+          type="button"
+          className="min-h-11"
+          onClick={() => setEditing(true)}
+        >
+          Perbarui saldo
         </Button>
-      </form>
+      )}
 
       <p className="text-sm text-muted-foreground">
         Catat pindah uang ke cadangan sebagai pengeluaran kategori Tabungan, lalu

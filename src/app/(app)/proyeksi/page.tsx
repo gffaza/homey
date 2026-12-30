@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { LoadingSkeleton } from "@/components/loading-skeleton";
+import { PageBack } from "@/components/page-back";
 import { ProjectionBoard } from "@/features/projection/projection-board";
 import { getYearProjection } from "@/features/projection/data";
 import { currentYearInJakarta, isYearValue } from "@/lib/dates";
@@ -19,6 +20,7 @@ async function ProyeksiContent({
 
   return (
     <div className="px-4 py-4">
+      <PageBack />
       <ProjectionBoard projection={projection} />
     </div>
   );

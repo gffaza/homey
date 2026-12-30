@@ -178,21 +178,28 @@ export function TransactionSheet({
               <AmountKeypad digits={digits} onChange={setDigits} />
               <div className="flex flex-col gap-2">
                 <p className="text-sm font-medium">Kategori</p>
-                <div className="flex gap-2 overflow-x-auto pb-1">
+                <div className="grid grid-cols-2 gap-2">
                   {visibleCategories.map((category) => (
                     <Button
                       key={category.id}
                       type="button"
                       variant={category.id === categoryId ? "default" : "outline"}
-                      className="min-h-11 shrink-0"
+                      className="min-h-11"
                       onClick={() => setCategoryId(category.id)}
                     >
-                      {category.type === "expense"
-                        ? `${category.name} · ${bucketLabel(category.bucket)}`
-                        : category.name}
+                      {category.name}
                     </Button>
                   ))}
                 </div>
+                {type === "expense" && categoryId ? (
+                  <p className="text-sm text-muted-foreground">
+                    Kelompok:{" "}
+                    {bucketLabel(
+                      visibleCategories.find((category) => category.id === categoryId)
+                        ?.bucket ?? "other",
+                    )}
+                  </p>
+                ) : null}
               </div>
               <div className="grid grid-cols-1 gap-3">
                 <div className="flex flex-col gap-2">
@@ -220,6 +227,11 @@ export function TransactionSheet({
                   />
                 </div>
               </div>
+              {amount <= 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  Isi nominal dulu, lalu simpan.
+                </p>
+              ) : null}
               {error ? (
                 <p className="text-sm text-destructive" role="alert">
                   {error}

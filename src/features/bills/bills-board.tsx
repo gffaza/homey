@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { BillSheet } from "@/features/bills/bill-sheet";
 import { PayBillButton } from "@/features/bills/pay-bill-button";
@@ -86,7 +87,7 @@ export function BillsBoard({
           </p>
         </div>
         <Button type="button" className="min-h-11" onClick={openCreate}>
-          Tambah
+          Tambah tagihan
         </Button>
       </div>
 
@@ -95,9 +96,15 @@ export function BillsBoard({
           Belum dibayar
         </h2>
         {unpaid.length === 0 ? (
-          <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-            Tidak ada tagihan yang perlu dibayar bulan ini.
-          </p>
+          <EmptyState
+            title="Tidak ada tagihan bulan ini"
+            description="Tambah tagihan rutin supaya jatuh tempo terlihat di sini."
+            action={
+              <Button type="button" className="min-h-11" onClick={openCreate}>
+                Tambah tagihan
+              </Button>
+            }
+          />
         ) : (
           <ul className="flex flex-col gap-3">
             {unpaid.map((bill) => (
@@ -146,7 +153,7 @@ export function BillsBoard({
           Sudah dibayar
         </h2>
         {paid.length === 0 ? (
-          <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Belum ada tagihan yang ditandai lunas bulan ini.
           </p>
         ) : (

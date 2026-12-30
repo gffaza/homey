@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { EmptyState } from "@/components/empty-state";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
+import { PageBack } from "@/components/page-back";
 import { BillsBoard } from "@/features/bills/bills-board";
 import { getBillsForMonth, getExpenseCategories } from "@/features/bills/data";
 import {
@@ -23,6 +24,7 @@ async function TagihanContent() {
   if (categories.length === 0) {
     return (
       <div className="px-4 py-4">
+        <PageBack />
         <h1 className="text-xl font-semibold tracking-tight">Tagihan rutin</h1>
         <EmptyState
           title="Kategori belum siap"
@@ -34,6 +36,7 @@ async function TagihanContent() {
 
   return (
     <div className="px-4 py-4">
+      <PageBack />
       <BillsBoard
         unpaid={bills.unpaid}
         paid={bills.paid}

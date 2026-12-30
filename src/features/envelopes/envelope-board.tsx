@@ -82,14 +82,17 @@ export function EnvelopeBoard({
                     {envelope.percent}% dari pemasukan
                   </p>
                 </div>
-                <p
-                  className={cn(
-                    "shrink-0 text-lg font-semibold",
-                    envelope.remaining < 0 && "text-destructive",
-                  )}
-                >
-                  {formatRupiah(envelope.remaining)}
-                </p>
+                <div className="shrink-0 text-right">
+                  <p className="text-sm text-muted-foreground">Sisa</p>
+                  <p
+                    className={cn(
+                      "text-lg font-semibold",
+                      envelope.remaining < 0 && "text-destructive",
+                    )}
+                  >
+                    {formatRupiah(envelope.remaining)}
+                  </p>
+                </div>
               </div>
               <div className="mt-3 h-3 overflow-hidden rounded-full bg-muted">
                 <div

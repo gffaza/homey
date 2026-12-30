@@ -9,12 +9,19 @@ import {
 } from "@/features/transactions/data";
 import { requireHouseholdMembership } from "@/lib/auth/session";
 import { todayInJakarta } from "@/lib/dates";
+import { createClient } from "@/lib/supabase/server";
 import { connection } from "next/server";
 
 async function HouseholdApp({ children }: { children: ReactNode }) {
   await connection();
-  await requireHouseholdMembership();
-  const [categories, lastCategoryIds] = await Promise.all([
+  const membership = await requireHouseholdMembership();
+  const supabase = await createClient();
+  const [{ data: household }, categories, lastCategoryIds] = await Promise.all([
+    supabase
+      .from("households")
+      .select("name")
+      .eq("id", membership.household_id)
+      .maybeSingle(),
     getHouseholdCategories(),
     getLastCategoryIds(),
   ]);
@@ -25,7 +32,9 @@ async function HouseholdApp({ children }: { children: ReactNode }) {
       lastCategoryIds={lastCategoryIds}
       today={todayInJakarta()}
     >
-      <AppShell>{children}</AppShell>
+      <AppShell householdName={household?.name ?? "Rumah tangga"}>
+        {children}
+      </AppShell>
     </TransactionComposer>
   );
 }

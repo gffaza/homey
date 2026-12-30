@@ -9,11 +9,17 @@ import {
 import { formatRupiah } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
-function statusClass(status: CheckupStatus) {
-  if (status === "pass") return "text-foreground";
-  if (status === "warn") return "text-amber-700 dark:text-amber-400";
-  if (status === "fail") return "text-destructive";
-  return "text-muted-foreground";
+function statusChipClass(status: CheckupStatus) {
+  if (status === "pass") {
+    return "bg-primary/10 text-primary";
+  }
+  if (status === "warn") {
+    return "bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300";
+  }
+  if (status === "fail") {
+    return "bg-destructive/10 text-destructive";
+  }
+  return "bg-muted text-muted-foreground";
 }
 
 export function CheckupBoard({
@@ -53,6 +59,8 @@ export function CheckupBoard({
     totalAssets,
     totalDebt,
   });
+  const needsSetup =
+    emergencyBalance == null || !hasAssetRecords;
 
   return (
     <div className="flex flex-col gap-6">
@@ -63,47 +71,65 @@ export function CheckupBoard({
         </p>
       </div>
       <MonthNav month={month} basePath="/checkup" />
-      <p className="text-sm text-muted-foreground">
-        Pastikan kategori sudah dikelompokkan di{" "}
-        <Link href="/kategori" className="font-medium text-foreground underline">
-          Kategori
-        </Link>
-        . Isi{" "}
-        <Link
-          href="/dana-darurat"
-          className="font-medium text-foreground underline"
-        >
-          dana darurat
-        </Link>{" "}
-        dan{" "}
-        <Link href="/utang" className="font-medium text-foreground underline">
-          utang berjalan
-        </Link>
-        , lalu akun aset di{" "}
-        <Link href="/kekayaan" className="font-medium text-foreground underline">
-          kekayaan bersih
-        </Link>
-        .
-      </p>
+      {needsSetup ? (
+        <p className="text-sm text-muted-foreground">
+          Lengkapi{" "}
+          <Link
+            href="/dana-darurat"
+            className="font-medium text-foreground underline"
+          >
+            dana darurat
+          </Link>
+          ,{" "}
+          <Link href="/utang" className="font-medium text-foreground underline">
+            utang berjalan
+          </Link>
+          , dan{" "}
+          <Link
+            href="/kekayaan"
+            className="font-medium text-foreground underline"
+          >
+            kekayaan bersih
+          </Link>{" "}
+          agar semua rasio bisa dinilai. Kelompok kategori ada di{" "}
+          <Link
+            href="/kategori"
+            className="font-medium text-foreground underline"
+          >
+            Kategori
+          </Link>
+          .
+        </p>
+      ) : null}
       <ul className="flex flex-col gap-3">
         {metrics.map((metric) => (
           <li key={metric.id} className="rounded-xl border p-4">
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-medium">{metric.title}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{metric.formula}</p>
-              </div>
+              <p className="min-w-0 font-medium">{metric.title}</p>
               <p className="shrink-0 text-lg font-semibold">
                 {metric.id === "cashflow" && metric.amount !== null
                   ? formatRupiah(metric.amount)
                   : metric.displayValue}
               </p>
             </div>
-            <p className="mt-3 text-sm">Rekomendasi: {metric.recommendation}</p>
-            <p className={cn("mt-1 text-sm font-medium", statusClass(metric.status))}>
+            <p
+              className={cn(
+                "mt-3 inline-flex min-h-8 items-center rounded-full px-2.5 text-sm font-medium",
+                statusChipClass(metric.status),
+              )}
+            >
               {checkupStatusLabel(metric.status)}
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">{metric.hint}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{metric.hint}</p>
+            <details className="mt-3">
+              <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium">
+                Lihat rumus
+              </summary>
+              <p className="text-sm text-muted-foreground">{metric.formula}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Rekomendasi: {metric.recommendation}
+              </p>
+            </details>
           </li>
         ))}
       </ul>

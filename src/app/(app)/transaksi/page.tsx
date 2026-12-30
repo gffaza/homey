@@ -40,7 +40,15 @@ async function TransaksiContent({
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4">
-      <h1 className="text-xl font-semibold tracking-tight">Transaksi</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-xl font-semibold tracking-tight">Transaksi</h1>
+        <a
+          href={`/ekspor?bulan=${month}`}
+          className="flex min-h-11 items-center text-sm font-medium"
+        >
+          Unduh CSV
+        </a>
+      </div>
       <Suspense>
         <TransactionFilters month={month} categories={categories} />
       </Suspense>

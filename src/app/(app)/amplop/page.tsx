@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { LoadingSkeleton } from "@/components/loading-skeleton";
+import { PageBack } from "@/components/page-back";
 import { getMonthlySummary } from "@/features/dashboard/data";
 import { EnvelopeBoard } from "@/features/envelopes/envelope-board";
 import { getEnvelopeTemplate } from "@/features/envelopes/data";
@@ -23,6 +24,7 @@ async function AmplopContent({
 
   return (
     <div className="px-4 py-4">
+      <PageBack />
       <EnvelopeBoard
         month={month}
         income={summary.income}

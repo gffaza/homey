@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
 import { LoadingSkeleton } from "@/components/loading-skeleton";
@@ -8,6 +9,36 @@ import { InviteForm } from "@/features/household/invite-form";
 import { PushManager } from "@/features/push/push-manager";
 import { requireHouseholdMembership } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+
+const groups = [
+  {
+    title: "Harian",
+    items: [
+      { href: "/tagihan", label: "Tagihan rutin" },
+      { href: "/belanja", label: "Daftar belanja" },
+    ],
+  },
+  {
+    title: "Rencana",
+    items: [
+      { href: "/checkup", label: "Checkup" },
+      { href: "/amplop", label: "Amplop anggaran" },
+      { href: "/proyeksi", label: "Proyeksi tahunan" },
+    ],
+  },
+  {
+    title: "Kekayaan",
+    items: [
+      { href: "/dana-darurat", label: "Dana darurat" },
+      { href: "/utang", label: "Utang berjalan" },
+      { href: "/kekayaan", label: "Kekayaan bersih" },
+    ],
+  },
+  {
+    title: "Pengaturan",
+    items: [{ href: "/kategori", label: "Kategori" }],
+  },
+] as const;
 
 async function LainnyaContent() {
   const membership = await requireHouseholdMembership();
@@ -26,62 +57,29 @@ async function LainnyaContent() {
           {household?.name ?? "Rumah tangga"}
         </p>
       </div>
-      <div className="flex flex-col gap-2">
-        <Link
-          href="/tagihan"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Tagihan rutin
-        </Link>
-        <Link
-          href="/belanja"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Daftar belanja
-        </Link>
-        <Link
-          href="/kategori"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Kategori
-        </Link>
-        <Link
-          href="/checkup"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Checkup
-        </Link>
-        <Link
-          href="/amplop"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Amplop anggaran
-        </Link>
-        <Link
-          href="/dana-darurat"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Dana darurat
-        </Link>
-        <Link
-          href="/utang"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Utang berjalan
-        </Link>
-        <Link
-          href="/kekayaan"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Kekayaan bersih
-        </Link>
-        <Link
-          href="/proyeksi"
-          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
-        >
-          Proyeksi tahunan
-        </Link>
-      </div>
+      {groups.map((group) => (
+        <section key={group.title} className="flex flex-col gap-2">
+          <h2 className="text-sm font-medium text-muted-foreground">
+            {group.title}
+          </h2>
+          {group.items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex min-h-11 items-center justify-between rounded-xl border px-3 text-sm font-medium"
+            >
+              {item.label}
+              <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+            </Link>
+          ))}
+        </section>
+      ))}
+      <a
+        href="/ekspor"
+        className="flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
+      >
+        Unduh CSV bulan ini
+      </a>
       <PushManager />
       {membership.role === "owner" ? (
         <section className="flex flex-col gap-3">

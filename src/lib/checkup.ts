@@ -297,7 +297,7 @@ export function evaluateCheckup(input: CheckupInput): CheckupMetric[] {
     }),
     ratioMetric({
       id: "living",
-      title: "Biaya hidup terhadap pendapatan",
+      title: "Kebutuhan terhadap pendapatan",
       formula: "Kebutuhan ÷ pemasukan",
       recommendation: "Di bawah 60%",
       numerator: input.living,
@@ -306,8 +306,8 @@ export function evaluateCheckup(input: CheckupInput): CheckupMetric[] {
         bps < CHECKUP_THRESHOLDS.livingMaxBps ? "pass" : "fail",
       hintFor: (_bps, status) =>
         status === "pass"
-          ? "Biaya kebutuhan masih di bawah 60%."
-          : "Biaya kebutuhan sudah mencapai atau melewati 60% pemasukan.",
+          ? "Kebutuhan masih di bawah 60% pemasukan."
+          : "Kebutuhan sudah mencapai atau melewati 60% pemasukan.",
     }),
     emergencyMetric(input),
     solvencyMetric(input),

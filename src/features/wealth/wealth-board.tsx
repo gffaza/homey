@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { AssetSheet } from "@/features/wealth/asset-sheet";
 import { WealthSettingsForm } from "@/features/wealth/wealth-settings-form";
@@ -77,7 +78,7 @@ export function WealthBoard({
           </p>
         </div>
         <Button type="button" className="min-h-11" onClick={openCreate}>
-          Tambah
+          Tambah akun
         </Button>
       </div>
 
@@ -130,9 +131,15 @@ export function WealthBoard({
           </span>
         </Link>
         {active.length === 0 ? (
-          <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-            Belum ada akun kas, investasi, atau aset tetap.
-          </p>
+          <EmptyState
+            title="Belum ada akun aset"
+            description="Tambah kas, investasi, atau aset tetap. Dana darurat diisi di halaman terpisah."
+            action={
+              <Button type="button" className="min-h-11" onClick={openCreate}>
+                Tambah akun
+              </Button>
+            }
+          />
         ) : (
           <ul className="flex flex-col gap-2">
             {active.map((account) => (
@@ -202,10 +209,15 @@ export function WealthBoard({
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium text-muted-foreground">Riwayat</h2>
+        <p className="text-sm text-muted-foreground">
+          Snapshot menyimpan angka saat disimpan. Nilai sekarang bisa berbeda
+          jika saldo berubah.
+        </p>
         {snapshots.length === 0 ? (
-          <p className="rounded-xl border px-3 py-4 text-sm text-muted-foreground">
-            Belum ada snapshot. Simpan snapshot bulan ini setelah saldo diperbarui.
-          </p>
+          <EmptyState
+            title="Belum ada snapshot"
+            description="Simpan snapshot bulan ini setelah saldo diperbarui."
+          />
         ) : (
           <ul className="flex flex-col gap-2">
             {snapshots.map((snapshot, index) => {
