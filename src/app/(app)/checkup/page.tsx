@@ -4,6 +4,7 @@ import { LoadingSkeleton } from "@/components/loading-skeleton";
 import { CheckupBoard } from "@/features/checkup/checkup-board";
 import { getMonthlySummary } from "@/features/dashboard/data";
 import { getEmergencyFund } from "@/features/emergency/data";
+import { getWealthPosition } from "@/features/wealth/data";
 import { currentMonthInJakarta, isMonthValue } from "@/lib/dates";
 import { DEFAULT_EMERGENCY_TARGET_MONTHS } from "@/lib/emergency";
 import { connection } from "next/server";
@@ -17,9 +18,10 @@ async function CheckupContent({
   const params = await searchParams;
   const monthParam = typeof params.bulan === "string" ? params.bulan : "";
   const month = isMonthValue(monthParam) ? monthParam : currentMonthInJakarta();
-  const [summary, fund] = await Promise.all([
+  const [summary, fund, wealth] = await Promise.all([
     getMonthlySummary(month),
     getEmergencyFund(),
+    getWealthPosition(),
   ]);
 
   return (
@@ -35,6 +37,9 @@ async function CheckupContent({
         emergencyTargetMonths={
           fund?.targetMonths ?? DEFAULT_EMERGENCY_TARGET_MONTHS
         }
+        hasAssetRecords={wealth.hasAssetRecords}
+        totalAssets={wealth.totalAssets}
+        totalDebt={wealth.totalDebt}
       />
     </div>
   );

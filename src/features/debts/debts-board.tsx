@@ -17,6 +17,7 @@ function emptyDraft(): DebtDraft {
     name: "",
     remainingAmount: 0,
     monthlyInstallment: null,
+    tenor: "short",
     isActive: true,
   };
 }
@@ -27,6 +28,7 @@ function toDraft(debt: RunningDebt): DebtDraft {
     name: debt.name,
     remainingAmount: debt.remainingAmount,
     monthlyInstallment: debt.monthlyInstallment,
+    tenor: debt.tenor,
     isActive: debt.isActive,
   };
 }
@@ -112,9 +114,10 @@ export function DebtsBoard({
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{debt.name}</span>
                     <span className="block text-sm text-muted-foreground">
+                      Utang {debt.tenor === "long" ? "panjang" : "pendek"}
                       {debt.monthlyInstallment === null
-                        ? "Cicilan belum diisi"
-                        : `Cicilan ${formatRupiah(debt.monthlyInstallment)} / bulan`}
+                        ? " · Cicilan belum diisi"
+                        : ` · Cicilan ${formatRupiah(debt.monthlyInstallment)} / bulan`}
                     </span>
                   </span>
                   <span className="shrink-0 text-sm font-semibold">
@@ -157,6 +160,13 @@ export function DebtsBoard({
           className="font-medium text-foreground underline"
         >
           Lihat dana darurat
+        </Link>
+        {" · "}
+        <Link
+          href="/kekayaan"
+          className="font-medium text-foreground underline"
+        >
+          Lihat kekayaan bersih
         </Link>
         .
       </p>

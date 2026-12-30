@@ -25,6 +25,9 @@ export function CheckupBoard({
   saving,
   emergencyBalance,
   emergencyTargetMonths,
+  hasAssetRecords,
+  totalAssets,
+  totalDebt,
 }: {
   month: string;
   income: number;
@@ -34,6 +37,9 @@ export function CheckupBoard({
   saving: number;
   emergencyBalance: number | null;
   emergencyTargetMonths: number;
+  hasAssetRecords: boolean;
+  totalAssets: number;
+  totalDebt: number;
 }) {
   const metrics = evaluateCheckup({
     income,
@@ -43,6 +49,9 @@ export function CheckupBoard({
     saving,
     emergencyBalance,
     emergencyTargetMonths,
+    hasAssetRecords,
+    totalAssets,
+    totalDebt,
   });
 
   return (
@@ -69,6 +78,10 @@ export function CheckupBoard({
         dan{" "}
         <Link href="/utang" className="font-medium text-foreground underline">
           utang berjalan
+        </Link>
+        , lalu akun aset di{" "}
+        <Link href="/kekayaan" className="font-medium text-foreground underline">
+          kekayaan bersih
         </Link>
         .
       </p>

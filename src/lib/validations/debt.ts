@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { DEBT_TENORS } from "@/lib/wealth";
+
 const moneySchema = z.coerce
   .number()
   .int("Nominal harus rupiah utuh.")
@@ -21,4 +23,5 @@ export const debtInputSchema = z.object({
       moneySchema.positive("Cicilan bulanan harus lebih dari 0."),
     ]),
   ),
+  tenor: z.enum(DEBT_TENORS),
 });

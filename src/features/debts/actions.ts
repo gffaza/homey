@@ -37,6 +37,7 @@ export async function saveDebtAction(
     name: readField(formData, "name"),
     remainingAmount: readField(formData, "remainingAmount"),
     monthlyInstallment: readField(formData, "monthlyInstallment"),
+    tenor: readField(formData, "tenor"),
   });
 
   if (!parsed.success) {
@@ -58,6 +59,7 @@ export async function saveDebtAction(
         name: parsed.data.name,
         remaining_amount: parsed.data.remainingAmount,
         monthly_installment: parsed.data.monthlyInstallment,
+        tenor: parsed.data.tenor,
       })
       .eq("id", idParsed.data)
       .eq("household_id", membership.household_id);
@@ -71,6 +73,7 @@ export async function saveDebtAction(
       name: parsed.data.name,
       remaining_amount: parsed.data.remainingAmount,
       monthly_installment: parsed.data.monthlyInstallment,
+      tenor: parsed.data.tenor,
       created_by: userId,
     });
 

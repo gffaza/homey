@@ -20,6 +20,8 @@ import {
   type DebtActionState,
 } from "@/features/debts/actions";
 import type { DebtDraft } from "@/features/debts/types";
+import { DEBT_TENORS, debtTenorLabel } from "@/lib/wealth";
+import { cn } from "@/lib/utils";
 
 const initialState: DebtActionState = { error: null, ok: false };
 
@@ -45,6 +47,7 @@ export function DebtSheet({
   const [amountField, setAmountField] = useState<"remaining" | "installment">(
     "remaining",
   );
+  const [tenor, setTenor] = useState(draft.tenor);
   const [saveState, saveAction, savePending] = useActionState(
     async (prev: DebtActionState, formData: FormData) => {
       const result = await saveDebtAction(prev, formData);
@@ -92,6 +95,7 @@ export function DebtSheet({
             name="monthlyInstallment"
             value={monthlyInstallment}
           />
+          <input type="hidden" name="tenor" value={tenor} />
           <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pt-4 pb-3">
             <div className="flex flex-col gap-2">
               <Label htmlFor="debt-name">Nama</Label>
@@ -104,6 +108,21 @@ export function DebtSheet({
                 required
                 maxLength={80}
               />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {DEBT_TENORS.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  className={cn(
+                    "min-h-11 rounded-xl border text-sm font-medium",
+                    tenor === option && "border-foreground",
+                  )}
+                  onClick={() => setTenor(option)}
+                >
+                  Utang {debtTenorLabel(option).toLowerCase()}
+                </button>
+              ))}
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button

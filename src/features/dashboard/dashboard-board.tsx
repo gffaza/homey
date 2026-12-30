@@ -28,6 +28,7 @@ export function DashboardBoard({
   emergencyBalance,
   remainingDebt,
   envelopeRemaining,
+  netWorth,
 }: {
   month: string;
   summary: MonthlySummary;
@@ -41,6 +42,7 @@ export function DashboardBoard({
     title: string;
     remaining: number;
   }[];
+  netWorth: number | null;
 }) {
   const weekIds = new Set(weekBills.map((bill) => bill.id));
   const remainingMonthBills = monthBills.filter((bill) => !weekIds.has(bill.id));
@@ -111,6 +113,16 @@ export function DashboardBoard({
           <span className="mt-1 font-semibold">{formatRupiah(remainingDebt)}</span>
         </Link>
       </section>
+
+      <Link
+        href="/kekayaan"
+        className="flex min-h-11 flex-col justify-center rounded-xl border px-3 py-3"
+      >
+        <span className="text-sm text-muted-foreground">Kekayaan bersih</span>
+        <span className="mt-1 font-semibold">
+          {netWorth === null ? "Belum diisi" : formatRupiah(netWorth)}
+        </span>
+      </Link>
 
       <section className="rounded-xl border p-4">
         <div className="flex items-center justify-between gap-3">

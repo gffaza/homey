@@ -44,6 +44,9 @@ export type CheckupInput = {
   saving: number;
   emergencyBalance: number | null;
   emergencyTargetMonths?: number;
+  hasAssetRecords?: boolean;
+  totalAssets?: number;
+  totalDebt?: number;
 };
 
 export function ratioBps(numerator: number, denominator: number) {
@@ -123,6 +126,74 @@ function ratioMetric(options: {
     amount: null,
     status,
     hint: options.hintFor(bps, status),
+  };
+}
+
+function solvencyMetric(input: CheckupInput): CheckupMetric {
+  const recommendation = "Di atas 100%";
+  const formula = "Total aset ÷ total utang";
+
+  if (!input.hasAssetRecords) {
+    return {
+      id: "solvency",
+      title: "Solvabilitas",
+      formula,
+      recommendation,
+      displayValue: "—",
+      amount: null,
+      status: "unavailable",
+      hint: "Isi akun aset atau dana darurat dulu. Sisa utang dicatat di Utang berjalan.",
+    };
+  }
+
+  const totalAssets = input.totalAssets ?? 0;
+  const totalDebt = input.totalDebt ?? 0;
+
+  if (totalDebt === 0) {
+    return {
+      id: "solvency",
+      title: "Solvabilitas",
+      formula,
+      recommendation,
+      displayValue: "Tidak ada utang",
+      amount: totalAssets,
+      status: "pass",
+      hint: "Tidak ada sisa utang tercatat.",
+    };
+  }
+
+  const bps = ratioBps(totalAssets, totalDebt);
+
+  if (bps === null) {
+    return {
+      id: "solvency",
+      title: "Solvabilitas",
+      formula,
+      recommendation,
+      displayValue: "—",
+      amount: null,
+      status: "unavailable",
+      hint: "Rasio ini belum bisa dihitung.",
+    };
+  }
+
+  const status: CheckupStatus =
+    bps > 10_000 ? "pass" : bps === 10_000 ? "warn" : "fail";
+
+  return {
+    id: "solvency",
+    title: "Solvabilitas",
+    formula,
+    recommendation,
+    displayValue: formatBpsPercent(bps),
+    amount: totalAssets - totalDebt,
+    status,
+    hint:
+      status === "pass"
+        ? "Aset masih lebih besar dari utang."
+        : status === "warn"
+          ? "Aset sama dengan utang."
+          : "Utang lebih besar dari aset.",
   };
 }
 
@@ -239,15 +310,6 @@ export function evaluateCheckup(input: CheckupInput): CheckupMetric[] {
           : "Biaya kebutuhan sudah mencapai atau melewati 60% pemasukan.",
     }),
     emergencyMetric(input),
-    {
-      id: "solvency",
-      title: "Solvabilitas",
-      formula: "Total aset ÷ total utang",
-      recommendation: "Di atas 100%",
-      displayValue: "—",
-      amount: null,
-      status: "unavailable",
-      hint: "Rasio ini menunggu catatan aset lengkap. Sisa utang bisa dicatat di Utang berjalan.",
-    },
+    solvencyMetric(input),
   ];
 }

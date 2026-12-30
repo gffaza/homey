@@ -5,7 +5,27 @@ export type Database = {
   
   "public": {
           Tables: {
-            "categories": {
+            "asset_accounts": {
+                  Row: {
+                    "balance": number,"created_at": string,"created_by": string,"household_id": string,"id": string,"is_active": boolean,"kind": Database["public"]['Enums']["asset_kind"],"name": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "balance"?: number,"created_at"?: string,"created_by": string,"household_id": string,"id"?: string,"is_active"?: boolean,"kind": Database["public"]['Enums']["asset_kind"],"name": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "balance"?: number,"created_at"?: string,"created_by"?: string,"household_id"?: string,"id"?: string,"is_active"?: boolean,"kind"?: Database["public"]['Enums']["asset_kind"],"name"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "asset_accounts_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: false
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"categories": {
                   Row: {
                     "bucket": Database["public"]['Enums']["finance_bucket"],"created_at": string,"household_id": string,"id": string,"is_active": boolean,"name": string,"sort_order": number,"type": Database["public"]['Enums']["transaction_type"],"updated_at": string
                   }
@@ -233,14 +253,14 @@ isOneToOne: false
                   ]
                 },"running_debts": {
                   Row: {
-                    "created_at": string,"created_by": string,"household_id": string,"id": string,"is_active": boolean,"monthly_installment": number | null,"name": string,"remaining_amount": number,"updated_at": string
+                    "created_at": string,"created_by": string,"household_id": string,"id": string,"is_active": boolean,"monthly_installment": number | null,"name": string,"remaining_amount": number,"tenor": Database["public"]['Enums']["debt_tenor"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by": string,"household_id": string,"id"?: string,"is_active"?: boolean,"monthly_installment"?: number | null,"name": string,"remaining_amount": number,"updated_at"?: string
+                    "created_at"?: string,"created_by": string,"household_id": string,"id"?: string,"is_active"?: boolean,"monthly_installment"?: number | null,"name": string,"remaining_amount": number,"tenor"?: Database["public"]['Enums']["debt_tenor"],"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string,"household_id"?: string,"id"?: string,"is_active"?: boolean,"monthly_installment"?: number | null,"name"?: string,"remaining_amount"?: number,"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string,"household_id"?: string,"id"?: string,"is_active"?: boolean,"monthly_installment"?: number | null,"name"?: string,"remaining_amount"?: number,"tenor"?: Database["public"]['Enums']["debt_tenor"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -297,6 +317,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"wealth_settings": {
+                  Row: {
+                    "created_at": string,"household_id": string,"include_fixed_assets": boolean,"snapshot_day": number,"updated_at": string,"updated_by": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"household_id": string,"include_fixed_assets"?: boolean,"snapshot_day"?: number,"updated_at"?: string,"updated_by": string
+                  }
+                  Update: {
+                    "created_at"?: string,"household_id"?: string,"include_fixed_assets"?: boolean,"snapshot_day"?: number,"updated_at"?: string,"updated_by"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "wealth_settings_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: true
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"wealth_snapshots": {
+                  Row: {
+                    "cash_assets": number,"created_at": string,"created_by": string,"fixed_assets": number,"household_id": string,"id": string,"include_fixed_assets": boolean,"invest_assets": number,"long_debt": number,"month": string,"net_worth": number,"short_debt": number,"taken_on": string,"total_assets": number,"total_debt": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cash_assets": number,"created_at"?: string,"created_by": string,"fixed_assets": number,"household_id": string,"id"?: string,"include_fixed_assets": boolean,"invest_assets": number,"long_debt": number,"month": string,"net_worth": number,"short_debt": number,"taken_on": string,"total_assets": number,"total_debt": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "cash_assets"?: number,"created_at"?: string,"created_by"?: string,"fixed_assets"?: number,"household_id"?: string,"id"?: string,"include_fixed_assets"?: boolean,"invest_assets"?: number,"long_debt"?: number,"month"?: string,"net_worth"?: number,"short_debt"?: number,"taken_on"?: string,"total_assets"?: number,"total_debt"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "wealth_snapshots_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: false
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -322,7 +382,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "bill_frequency": "weekly"|"monthly"|"yearly","finance_bucket": "income"|"living"|"wants"|"installment"|"saving"|"other","household_role": "owner"|"member","invite_status": "pending"|"accepted"|"revoked"|"expired","reminder_repeat": "none"|"daily"|"weekly"|"monthly"|"yearly","transaction_type": "income"|"expense"
+            "asset_kind": "cash"|"investment"|"fixed","bill_frequency": "weekly"|"monthly"|"yearly","debt_tenor": "short"|"long","finance_bucket": "income"|"living"|"wants"|"installment"|"saving"|"other","household_role": "owner"|"member","invite_status": "pending"|"accepted"|"revoked"|"expired","reminder_repeat": "none"|"daily"|"weekly"|"monthly"|"yearly","transaction_type": "income"|"expense"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -438,7 +498,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "bill_frequency": ["weekly", "monthly", "yearly"],"finance_bucket": ["income", "living", "wants", "installment", "saving", "other"],"household_role": ["owner", "member"],"invite_status": ["pending", "accepted", "revoked", "expired"],"reminder_repeat": ["none", "daily", "weekly", "monthly", "yearly"],"transaction_type": ["income", "expense"]
+            "asset_kind": ["cash", "investment", "fixed"],"bill_frequency": ["weekly", "monthly", "yearly"],"debt_tenor": ["short", "long"],"finance_bucket": ["income", "living", "wants", "installment", "saving", "other"],"household_role": ["owner", "member"],"invite_status": ["pending", "accepted", "revoked", "expired"],"reminder_repeat": ["none", "daily", "weekly", "monthly", "yearly"],"transaction_type": ["income", "expense"]
           }
         }
 } as const

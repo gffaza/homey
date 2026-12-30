@@ -119,4 +119,31 @@ describe("evaluateCheckup", () => {
       "fail",
     );
   });
+
+  test("solvabilitas lulus jika aset lebih besar dari utang", () => {
+    const metrics = evaluateCheckup({
+      ...baseInput,
+      emergencyBalance: 36_000_000,
+      hasAssetRecords: true,
+      totalAssets: 101_600_000,
+      totalDebt: 2_700_000,
+    });
+
+    expect(metrics.find((metric) => metric.id === "solvency")?.status).toBe(
+      "pass",
+    );
+  });
+
+  test("solvabilitas gagal jika utang lebih besar dari aset", () => {
+    const metrics = evaluateCheckup({
+      ...baseInput,
+      hasAssetRecords: true,
+      totalAssets: 1_000_000,
+      totalDebt: 2_700_000,
+    });
+
+    expect(metrics.find((metric) => metric.id === "solvency")?.status).toBe(
+      "fail",
+    );
+  });
 });
