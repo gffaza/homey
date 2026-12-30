@@ -39,6 +39,18 @@ async function LainnyaContent() {
         >
           Daftar belanja
         </Link>
+        <Link
+          href="/kategori"
+          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
+        >
+          Kategori
+        </Link>
+        <Link
+          href="/checkup"
+          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
+        >
+          Checkup
+        </Link>
       </div>
       <PushManager />
       {membership.role === "owner" ? (

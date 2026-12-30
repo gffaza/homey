@@ -17,7 +17,7 @@ export async function getHouseholdCategories() {
   const supabase = await createClient();
   const { data } = await supabase
     .from("categories")
-    .select("id, name, type, is_active, sort_order")
+    .select("id, name, type, bucket, is_active, sort_order")
     .eq("household_id", membership.household_id)
     .order("sort_order");
 

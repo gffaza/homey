@@ -51,7 +51,7 @@ export function DashboardBoard({
       <MonthNav month={month} />
 
       <section className="rounded-xl border p-4">
-        <p className="text-sm text-muted-foreground">Saldo bulan ini</p>
+        <p className="text-sm text-muted-foreground">Sisa kas bulan ini</p>
         <p className="mt-1 text-2xl font-semibold tracking-tight">
           {formatRupiah(summary.balance)}
         </p>
@@ -61,10 +61,24 @@ export function DashboardBoard({
             <p className="mt-1 font-semibold">{formatRupiah(summary.income)}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Pengeluaran</p>
-            <p className="mt-1 font-semibold">{formatRupiah(summary.expense)}</p>
+            <p className="text-sm text-muted-foreground">Belanja</p>
+            <p className="mt-1 font-semibold">{formatRupiah(summary.consumption)}</p>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground">Tabungan</p>
+            <p className="mt-1 font-semibold">{formatRupiah(summary.saving)}</p>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground">Cicilan</p>
+            <p className="mt-1 font-semibold">{formatRupiah(summary.installment)}</p>
           </div>
         </div>
+        <Link
+          href={`/checkup?bulan=${month}`}
+          className="mt-4 flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium"
+        >
+          Lihat checkup
+        </Link>
       </section>
 
       <section className="flex flex-col gap-3">

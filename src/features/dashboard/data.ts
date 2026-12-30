@@ -6,6 +6,7 @@ import {
   repeatLabel,
   type ReminderRepeat,
 } from "@/lib/reminder-dates";
+import { bucketLabel } from "@/lib/buckets";
 import { createClient } from "@/lib/supabase/server";
 import {
   exportRowSchema,
@@ -145,6 +146,7 @@ export async function getMonthExportRows(month: string) {
     date: row.occurred_on,
     typeLabel: row.kind === "income" ? "Pemasukan" : "Pengeluaran",
     categoryName: row.category_name,
+    bucketLabel: bucketLabel(row.bucket),
     amount: row.amount,
     note: row.note ?? "",
     recordedBy: row.recorded_by,

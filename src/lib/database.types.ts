@@ -7,14 +7,14 @@ export type Database = {
           Tables: {
             "categories": {
                   Row: {
-                    "created_at": string,"household_id": string,"id": string,"is_active": boolean,"name": string,"sort_order": number,"type": Database["public"]['Enums']["transaction_type"],"updated_at": string
+                    "bucket": Database["public"]['Enums']["finance_bucket"],"created_at": string,"household_id": string,"id": string,"is_active": boolean,"name": string,"sort_order": number,"type": Database["public"]['Enums']["transaction_type"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"household_id": string,"id"?: string,"is_active"?: boolean,"name": string,"sort_order"?: number,"type": Database["public"]['Enums']["transaction_type"],"updated_at"?: string
+                    "bucket": Database["public"]['Enums']["finance_bucket"],"created_at"?: string,"household_id": string,"id"?: string,"is_active"?: boolean,"name": string,"sort_order"?: number,"type": Database["public"]['Enums']["transaction_type"],"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"household_id"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"sort_order"?: number,"type"?: Database["public"]['Enums']["transaction_type"],"updated_at"?: string
+                    "bucket"?: Database["public"]['Enums']["finance_bucket"],"created_at"?: string,"household_id"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"sort_order"?: number,"type"?: Database["public"]['Enums']["transaction_type"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -27,14 +27,14 @@ isOneToOne: false
                   ]
                 },"category_templates": {
                   Row: {
-                    "id": string,"name": string,"sort_order": number,"type": Database["public"]['Enums']["transaction_type"]
+                    "bucket": Database["public"]['Enums']["finance_bucket"],"id": string,"name": string,"sort_order": number,"type": Database["public"]['Enums']["transaction_type"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: string,"name": string,"sort_order": number,"type": Database["public"]['Enums']["transaction_type"]
+                    "bucket": Database["public"]['Enums']["finance_bucket"],"id"?: string,"name": string,"sort_order": number,"type": Database["public"]['Enums']["transaction_type"]
                   }
                   Update: {
-                    "id"?: string,"name"?: string,"sort_order"?: number,"type"?: Database["public"]['Enums']["transaction_type"]
+                    "bucket"?: Database["public"]['Enums']["finance_bucket"],"id"?: string,"name"?: string,"sort_order"?: number,"type"?: Database["public"]['Enums']["transaction_type"]
                   }
                   Relationships: [
                     
@@ -251,7 +251,7 @@ isOneToOne: false
                            },
 "month_transaction_export":
 { Args: { "p_end": string,"p_start": string }; Returns: {
-              "amount": number,"category_name": string,"kind": Database["public"]['Enums']["transaction_type"],"note": string,"occurred_on": string,"recorded_by": string
+              "amount": number,"bucket": Database["public"]['Enums']["finance_bucket"],"category_name": string,"kind": Database["public"]['Enums']["transaction_type"],"note": string,"occurred_on": string,"recorded_by": string
             }[]
                            },
 "monthly_finance_summary":
@@ -262,7 +262,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "bill_frequency": "weekly"|"monthly"|"yearly","household_role": "owner"|"member","invite_status": "pending"|"accepted"|"revoked"|"expired","reminder_repeat": "none"|"daily"|"weekly"|"monthly"|"yearly","transaction_type": "income"|"expense"
+            "bill_frequency": "weekly"|"monthly"|"yearly","finance_bucket": "income"|"living"|"wants"|"installment"|"saving"|"other","household_role": "owner"|"member","invite_status": "pending"|"accepted"|"revoked"|"expired","reminder_repeat": "none"|"daily"|"weekly"|"monthly"|"yearly","transaction_type": "income"|"expense"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -378,7 +378,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "bill_frequency": ["weekly", "monthly", "yearly"],"household_role": ["owner", "member"],"invite_status": ["pending", "accepted", "revoked", "expired"],"reminder_repeat": ["none", "daily", "weekly", "monthly", "yearly"],"transaction_type": ["income", "expense"]
+            "bill_frequency": ["weekly", "monthly", "yearly"],"finance_bucket": ["income", "living", "wants", "installment", "saving", "other"],"household_role": ["owner", "member"],"invite_status": ["pending", "accepted", "revoked", "expired"],"reminder_repeat": ["none", "daily", "weekly", "monthly", "yearly"],"transaction_type": ["income", "expense"]
           }
         }
 } as const

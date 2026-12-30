@@ -34,6 +34,7 @@ import type {
   TransactionDraft,
   TransactionType,
 } from "@/features/transactions/types";
+import { bucketLabel } from "@/lib/buckets";
 import { cn } from "@/lib/utils";
 
 const initialState: TransactionActionState = { error: null, ok: false };
@@ -186,7 +187,9 @@ export function TransactionSheet({
                       className="min-h-11 shrink-0"
                       onClick={() => setCategoryId(category.id)}
                     >
-                      {category.name}
+                      {category.type === "expense"
+                        ? `${category.name} · ${bucketLabel(category.bucket)}`
+                        : category.name}
                     </Button>
                   ))}
                 </div>

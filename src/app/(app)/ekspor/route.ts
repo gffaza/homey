@@ -17,11 +17,12 @@ export async function GET(request: NextRequest) {
   const month = isMonthValue(monthParam) ? monthParam : currentMonthInJakarta();
   const rows = await getMonthExportRows(month);
   const csv = buildCsv([
-    ["Tanggal", "Jenis", "Kategori", "Jumlah", "Catatan", "Dicatat oleh"],
+    ["Tanggal", "Jenis", "Kategori", "Kelompok", "Jumlah", "Catatan", "Dicatat oleh"],
     ...rows.map((row) => [
       row.date,
       row.typeLabel,
       row.categoryName,
+      row.bucketLabel,
       String(row.amount),
       row.note,
       row.recordedBy,
