@@ -52,6 +52,12 @@ async function LainnyaContent() {
           Checkup
         </Link>
         <Link
+          href="/amplop"
+          className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
+        >
+          Amplop anggaran
+        </Link>
+        <Link
           href="/dana-darurat"
           className="flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
         >

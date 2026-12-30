@@ -10,11 +10,13 @@ import {
 } from "@/features/dashboard/data";
 import { getRunningDebts, remainingDebtTotal } from "@/features/debts/data";
 import { getEmergencyFund } from "@/features/emergency/data";
+import { getEnvelopeTemplate } from "@/features/envelopes/data";
 import {
   currentMonthInJakarta,
   isMonthValue,
   todayInJakarta,
 } from "@/lib/dates";
+import { evaluateEnvelopes } from "@/lib/envelopes";
 import { connection } from "next/server";
 
 async function BerandaContent({
@@ -27,7 +29,7 @@ async function BerandaContent({
   const monthParam = typeof params.bulan === "string" ? params.bulan : "";
   const month = isMonthValue(monthParam) ? monthParam : currentMonthInJakarta();
   const today = todayInJakarta();
-  const [summary, weekBills, monthBills, todayReminders, fund, debts] =
+  const [summary, weekBills, monthBills, todayReminders, fund, debts, template] =
     await Promise.all([
       getMonthlySummary(month),
       getBillsDueWithinDays(today, 7),
@@ -35,7 +37,17 @@ async function BerandaContent({
       getTodayReminders(today),
       getEmergencyFund(),
       getRunningDebts(),
+      getEnvelopeTemplate(),
     ]);
+  const envelopePlan = evaluateEnvelopes({
+    income: summary.income,
+    living: summary.living,
+    wants: summary.wants,
+    saving: summary.saving,
+    installment: summary.installment,
+    other: summary.other,
+    template,
+  });
 
   return (
     <div className="px-4 py-4">
@@ -47,6 +59,11 @@ async function BerandaContent({
         todayReminders={todayReminders}
         emergencyBalance={fund?.balance ?? null}
         remainingDebt={remainingDebtTotal(debts)}
+        envelopeRemaining={envelopePlan.envelopes.map((envelope) => ({
+          id: envelope.id,
+          title: envelope.title,
+          remaining: envelope.remaining,
+        }))}
       />
     </div>
   );

@@ -27,6 +27,7 @@ export function DashboardBoard({
   todayReminders,
   emergencyBalance,
   remainingDebt,
+  envelopeRemaining,
 }: {
   month: string;
   summary: MonthlySummary;
@@ -35,6 +36,11 @@ export function DashboardBoard({
   todayReminders: DashboardReminder[];
   emergencyBalance: number | null;
   remainingDebt: number;
+  envelopeRemaining: {
+    id: string;
+    title: string;
+    remaining: number;
+  }[];
 }) {
   const weekIds = new Set(weekBills.map((bill) => bill.id));
   const remainingMonthBills = monthBills.filter((bill) => !weekIds.has(bill.id));
@@ -104,6 +110,39 @@ export function DashboardBoard({
           <span className="text-sm text-muted-foreground">Sisa utang</span>
           <span className="mt-1 font-semibold">{formatRupiah(remainingDebt)}</span>
         </Link>
+      </section>
+
+      <section className="rounded-xl border p-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">
+            Amplop bulan ini
+          </h2>
+          <Link
+            href={`/amplop?bulan=${month}`}
+            className="flex min-h-11 items-center text-sm font-medium"
+          >
+            Lihat amplop
+          </Link>
+        </div>
+        <ul className="mt-3 flex flex-col gap-2">
+          {envelopeRemaining.map((envelope) => (
+            <li
+              key={envelope.id}
+              className="flex items-center justify-between gap-3 text-sm"
+            >
+              <span>{envelope.title}</span>
+              <span
+                className={
+                  envelope.remaining < 0
+                    ? "font-semibold text-destructive"
+                    : "font-semibold"
+                }
+              >
+                {formatRupiah(envelope.remaining)}
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="flex flex-col gap-3">

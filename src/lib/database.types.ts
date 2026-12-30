@@ -59,6 +59,26 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"envelope_templates": {
+                  Row: {
+                    "created_at": string,"future_bps": number,"household_id": string,"living_bps": number,"updated_at": string,"updated_by": string,"wants_bps": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"future_bps"?: number,"household_id": string,"living_bps"?: number,"updated_at"?: string,"updated_by": string,"wants_bps"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"future_bps"?: number,"household_id"?: string,"living_bps"?: number,"updated_at"?: string,"updated_by"?: string,"wants_bps"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "envelope_templates_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: true
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"household_members": {
                   Row: {
                     "created_at": string,"household_id": string,"role": Database["public"]['Enums']["household_role"],"user_id": string
